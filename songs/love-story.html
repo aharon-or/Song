@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Story lesson with video</title>
+<meta name="claude:search" content="A step-by-step English lesson app for 10th grade built around the song Love Story by Taylor Swift. Students listen to the song, learn words, read its meaning in Hebrew, compare it with Romeo and Juliet, practise past simple irregular verbs and get a final score. Crimson and gold design with a moonlit balcony illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Atkinson+Hyperlegible:wght@400;700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#8c1c3a;--g:#f2c14e;--k:#1c1216;--bg:#fff9f5;--card:#fff;--line:#eddcd8;--soft:#6b5a5f;--ok:#18794e;--no:#c92a1f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--k);font:17px/1.6 "Atkinson Hyperlegible","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:900;line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(38px,10vw,52px)}h2{font-size:clamp(25px,6.5vw,32px)}
+.app{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:3;background:var(--r);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.bar[hidden]{display:none}
+.bar .p{flex:1;height:10px;background:#ffffff35;border-radius:5px;overflow:hidden}
+.bar .p i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.bar b{color:var(--g);white-space:nowrap}
+main{flex:1;padding:20px 16px 120px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.foot>div{max-width:608px;margin:0 auto}
+button,.btn{font-family:inherit;font-size:17px;font-weight:700;min-height:50px;padding:10px 18px;border-radius:14px;border:2px solid var(--r);background:var(--r);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+button:disabled{opacity:.35;cursor:default}
+.alt{background:var(--card);color:var(--r)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.hero{background:var(--r);color:#fff;margin:-20px -16px 20px;padding:24px 16px 0}
+.hero p{margin:0}
+.hero svg{width:100%;height:auto;display:block;margin-top:14px}
+.tag{display:inline-block;background:var(--g);color:var(--k);font-weight:700;padding:3px 10px;border-radius:4px;font-size:14px;margin-bottom:10px}
+.lbl{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text]{font-family:inherit;font-size:18px;width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--k)}
+.kicker{color:var(--r);font-weight:700;font-size:15px;margin-bottom:6px}
+.opt{display:block;text-align:left;background:var(--card);color:var(--k);border:2px solid var(--line);margin-bottom:10px;font-weight:400}
+.opt.he{text-align:right;direction:rtl;font-family:Heebo,Arial,sans-serif;font-size:19px}
+.opt.right{border-color:var(--ok);background:#e3f5ec}
+.opt.wrong{border-color:var(--no);background:#fbe7e5}
+.fb{font-weight:700;min-height:1.6em;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flip{background:var(--card);color:var(--k);border:2px solid var(--line);min-height:100px;padding:10px;font-weight:400;flex-direction:column}
+.flip strong{font-family:"Playfair Display",Georgia,serif;font-size:21px}
+.flip.on{background:var(--g);border-color:var(--g)}
+.flip .he{direction:rtl;font-family:Heebo,Arial,sans-serif;font-weight:700;font-size:20px;display:block}
+.flip small{display:block;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.box.g{background:#fdf1d2;border-color:#f2dc9e}
+.rtl{direction:rtl;text-align:right;font-family:Heebo,Arial,sans-serif}
+.rtl h3{margin:0 0 4px;font-size:18px;color:var(--r)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.facts b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:26px;color:var(--r);line-height:1.1}
+.links{display:grid;gap:10px;margin:14px 0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:0 46px 14px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:700}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.vs div{border-radius:14px;padding:14px}
+.vs .a{background:#2a1f24;color:#fff}.vs .b{background:var(--g)}
+.vs h3{margin:0 0 6px;font-family:"Playfair Display",Georgia,serif}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:30px}
+.gap{font-size:20px;line-height:1.6}
+.gap input{display:block;margin:12px 0 0}
+.gap input.right{border-color:var(--ok);background:#e3f5ec}.gap input.wrong{border-color:var(--no);background:#fbe7e5}
+.big{font:900 clamp(64px,20vw,96px)/1 "Playfair Display",Georgia,serif;margin:10px 0}
+.stars{font-size:38px;letter-spacing:4px;color:var(--g)}
+.rows>div{padding:8px 0;border-bottom:1px solid var(--line)}
+.rows .t{display:flex;justify-content:space-between;gap:10px}
+.rows .b2{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.rows .b2 i{display:block;height:100%;background:var(--r)}
+.cert{background:var(--r);color:#fff;border-radius:18px;padding:20px;text-align:center}
+.cert .kicker{color:var(--g)}
+.miss{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+textarea{font-family:inherit;font-size:16px;width:100%;min-height:220px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--k);resize:vertical}
+.how{background:#2a1f24;color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.how ol{margin:6px 0 0;padding-inline-start:22px}
+.how a{color:var(--g)}
+.studio-top{display:flex;align-items:center;gap:14px;background:var(--r);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.ring{--p:0;width:64px;height:64px;flex:none;border-radius:50%;background:conic-gradient(var(--g) calc(var(--p)*1%),#ffffff30 0);display:grid;place-items:center}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--r);display:grid;place-items:center;font-weight:700;font-size:15px}
+.sec{font-family:"Playfair Display",Georgia,serif;font-weight:900;color:var(--r);font-size:20px;margin:18px 0 8px}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.ln.done{border-color:#e8c7cf;background:#fff5f7}
+.ln .en{font-size:18px;line-height:1.5;margin-bottom:6px}
+.ln input{min-height:44px;font-size:16px;direction:rtl;text-align:right;font-family:Heebo,Arial,sans-serif}
+.w{background:#fdf1d2;border:0;border-bottom:2px solid var(--g);border-radius:4px;padding:0 3px;font:inherit;color:inherit;cursor:pointer;min-height:0;width:auto;display:inline}
+.w.lv{background:#f7d6de;border-bottom-color:var(--r)}
+.w b{font-family:Heebo,Arial,sans-serif;font-size:14px;color:var(--r);margin-inline-start:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:10px}
+.legend span{padding:2px 8px;border-radius:6px}
+.small-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.small-btns button{width:auto;min-height:44px;font-size:15px}
+.look{background:#fdf1d2;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px}
+.look b{color:var(--r)}
+.player{background:#2a1f24;color:#fff;border-radius:16px;padding:14px;margin-bottom:14px}
+.player audio{width:100%;margin-top:10px}
+.player .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.player .row button{width:auto;flex:1;min-height:44px;font-size:15px;background:#ffffff18;border-color:#ffffff40}
+.filebtn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--g);color:var(--k);font-weight:700;cursor:pointer;text-align:center;padding:8px 12px}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.lb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.lb button{width:auto;min-height:38px;padding:4px 12px;font-size:14px;border-radius:10px;background:var(--card);color:var(--r);border:1.5px solid #e8c7cf}
+.lb button.set{background:#f7d6de}
+.ln.now{border-color:var(--r);box-shadow:0 0 0 2px var(--r)}
+#ytwrap{position:sticky;top:44px;z-index:2;background:#000}
+.ytbox{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:16/9;max-height:32vh}
+.ytbox iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+#yterr{background:#2a1f24;color:#fff;padding:12px 16px;direction:rtl;text-align:right;font-family:Heebo,Arial,sans-serif}
+#yterr a{color:var(--g);font-weight:700}
+#yterr input{direction:ltr;margin-top:8px}
+.think{border-right:4px solid var(--r);padding:4px 10px 4px 0;margin-top:8px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar" id="bar" hidden><div class="p"><i id="prog"></i></div><b id="pts">0</b></div>
+ <div id="ytwrap" hidden><div class="ytbox"><div id="yt"></div></div><div id="yterr" hidden></div></div>
+ <main id="scr"><h1>Love Story</h1><p>Loading…</p></main>
+ <div class="foot"><div id="act"></div></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.!]/g,'').replace(/\s+/g,' ').trim();
+const Q=encodeURIComponent;
+
+const ART=`<svg viewBox="0 0 520 300" role="img" aria-label="A stone balcony under the moon at night, with roses climbing the wall and music notes in the air">
+<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0d1c"/><stop offset="1" stop-color="#6e1830"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d9c4"/><stop offset="1" stop-color="#c9b294"/></linearGradient></defs>
+<rect width="520" height="300" rx="16" fill="url(#n)"/>
+<circle cx="420" cy="70" r="38" fill="#fbe7b0"/><circle cx="436" cy="60" r="34" fill="#4a1022" opacity=".0"/>
+<g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="2"/><circle cx="150" cy="70" r="1.6"/><circle cx="300" cy="30" r="2"/><circle cx="480" cy="150" r="1.6"/><circle cx="350" cy="110" r="1.4"/></g>
+<rect x="90" y="40" width="170" height="260" fill="#d8c3a6"/>
+<path d="M120 200 V110 a55 55 0 0 1 110 0 V200 Z" fill="#2a0b16"/>
+<path d="M128 200 V112 a47 47 0 0 1 94 0 V200 Z" fill="#f2c14e" opacity=".55"/>
+<rect x="60" y="196" width="230" height="16" rx="3" fill="url(#st)"/>
+<rect x="60" y="250" width="230" height="14" rx="3" fill="url(#st)"/>
+<g fill="url(#st)">${[75,105,135,165,195,225,255].map(x=>`<rect x="${x}" y="212" width="14" height="38" rx="6"/>`).join('')}</g>
+<rect x="60" y="264" width="230" height="36" fill="#b49b7c"/>
+<path d="M290 300 C 300 250, 270 230, 296 190" fill="none" stroke="#2f5d3a" stroke-width="4"/>
+<g fill="#e0475f"><circle cx="296" cy="190" r="9"/><circle cx="286" cy="232" r="8"/><circle cx="300" cy="268" r="9"/><circle cx="62" cy="200" r="8"/></g>
+<g fill="#f2c14e" font-family="Georgia,serif" font-size="34"><text x="330" y="190">♪</text><text x="380" y="230">♫</text><text x="450" y="205">♪</text></g>
+<text x="400" y="275" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#fbe7b0" text-anchor="middle">a love story</text>
+</svg>`;
+
+const W=[['balcony','מרפסת','Juliet stood here when Romeo talked to her.'],['crowd','קהל, המון אנשים','A lot of people in one place.'],['secret','סוד','Something other people don\'t know.'],['escape','לברוח','To get away from a place.'],['beg','להתחנן','To ask for something very strongly.'],['garden','גן','A place with flowers and trees.'],['ring','טבעת','You wear it on your finger.'],['alone','לבד','With no other people.'],['wait','לחכות','To stay until someone comes.'],['tired','עייף / נמאס לו','Needing rest, or bored with something.']];
+
+const LISTEN=`<div class="links">
+<a class="btn" href="https://www.youtube.com/results?search_query=${Q("Taylor Swift Love Story Taylor's Version lyric video")}" target="_blank" rel="noopener">▶ Listen on YouTube</a>
+<a class="btn alt" href="https://open.spotify.com/search/${Q('Love Story Taylor Swift')}" target="_blank" rel="noopener">▶ Listen on Spotify</a>
+<a class="btn alt" href="https://genius.com/search?q=${Q('Love Story Taylor Swift')}" target="_blank" rel="noopener">Read the lyrics while you listen</a></div>`;
+
+const MEANING=`<div class="rtl">
+<ol class="steps">
+<li><h3>בית ראשון: הפגישה</h3>השיר נפתח כזיכרון: היא חוזרת בדמיון לפעם הראשונה שראתה אותו. הם היו צעירים, היה קיץ, היא עמדה במרפסת מעל מסיבה מלאה באורות ובאנשים, והוא עבר דרך הקהל ואמר לה שלום.
+<div class="look"><b>שימו לב:</b> המרפסת היא לא סתם מקום. זו הסצנה הכי מפורסמת ב"רומיאו ויוליה": יוליה במרפסת, רומיאו למטה בגן. טיילור "מעמידה" את עצמה בתוך המחזה מהשורה הראשונה.</div></li>
+<li><h3>הבעיה: אבא</h3>הוא קורא לה ג'ולייט והיא קוראת לו רומיאו, אבל אבא שלה מתפרץ ואומר לבחור להתרחק ממנה. היא בוכה ומתחננת שלא ילך.
+<div class="look"><b>שימו לב:</b> אצל שייקספיר שתי משפחות שלמות שונאות זו את זו. כאן האויב הוא אדם אחד: אבא. הסיפור הפך מקרב בין משפחות לסיפור של נערה מול ההורים, משהו שכל נערה מכירה.</div></li>
+<li><h3>הפזמון: "תציל אותי"</h3>היא מבקשת שייקח אותה למקום שבו יוכלו להיות לבד. היא מוכנה לחכות, והוא צריך רק לבוא. היא מתארת אותם כנסיך ונסיכה, ואת מה שקורה כ"סיפור אהבה".
+<div class="look"><b>שימו לב:</b> בפזמון יש שני עולמות: שייקספיר (רומיאו) ואגדות (נסיך ונסיכה). שניהם סיפורים, כאילו היא אומרת: החיים שלי הם סיפור, ואני זו שכותבת את הסוף.</div></li>
+<li><h3>בית שני: אהבה בסוד</h3>הם נפגשים בסתר בגן בקצה העיר, כי אם אבא שלה יגלה, הכול ייגמר. היא אומרת לו לעצום עיניים ולברוח איתה מהעולם לרגע. היא מרגישה שכולם רואים באהבה שלהם משהו אסור.
+<div class="look"><b>שימו לב:</b> כאן מופיע הספר "אות השני" (The Scarlet Letter, 1850). שם אישה נאלצת ללבוש אות אדומה בגלל אהבה שהעיר לא קיבלה. זה סמל לבושה ולשיפוט של אחרים. האהבה שלהם הפכה ל"סוד אסור".</div></li>
+<li><h3>הגשר: כמעט מוותרת</h3>עובר זמן. היא מחכה והוא לא בא. היא מתחילה לאבד את האמונה, ושואלת את עצמה אם זה רק בראש שלה. זה הרגע הכי חלש שלה בשיר.
+<div class="look"><b>שימו לב:</b> המוזיקה כאן נהיית שקטה ומתוחה, כמו לפני הפתעה. זה בדיוק המקום שבו אצל שייקספיר הכול מתחיל להשתבש.</div></li>
+<li><h3>הסוף: הטבעת</h3>ופתאום הוא שם. הוא כורע על ברך, מוציא טבעת ומספר שדיבר עם אבא שלה. היא כבר לא צריכה להתחבא.
+<div class="look"><b>שימו לב:</b> המוזיקה עולה לסולם גבוה יותר (key change) בפזמון האחרון, כמו פיצוץ של שמחה. וגם המילים של הפזמון משתנות: בפעם הזאת הוא זה שמדבר. מי שביקשה להציל אותה, ניצלה.</div></li>
+</ol>
+<div class="box g" style="margin-top:6px"><b>לחשוב על זה:</b> בהתחלה היא מחכה שמישהו יציל אותה. האם זה סוף "פמיניסטי"? או שזה פשוט חלום של נערה בת 17? מה דעתך?</div></div>`;
+
+const GL={balcony:'מרפסת',crowd:'קהל',secret:'סוד',escape:'לברוח',beg:'להתחנן',begging:'מתחננת',garden:'גן',ring:'טבעת',alone:'לבד',wait:'לחכות',waiting:'מחכה',tired:'עייפה, נמאס',
+summer:'קיץ',party:'מסיבה',lights:'אורות',light:'אור',dress:'שמלה',prince:'נסיך',princess:'נסיכה',scarlet:'אדום עז',letter:'אות / מכתב',town:'עיירה',stay:'להישאר',away:'רחוק',daddy:'אבא',dad:'אבא',father:'אבא',cried:'בכתה',cry:'לבכות',close:'לסגור / קרוב',eyes:'עיניים',love:'אהבה',story:'סיפור',yes:'כן',staircase:'גרם מדרגות',faith:'אמונה',knelt:'כרע ברך',kneel:'לכרוע ברך',pulled:'שלף',believe:'להאמין',real:'אמיתי',feeling:'הרגשה',fading:'דועך',outskirts:'פאתי, קצה',flashback:'זיכרון פתאומי',save:'להציל',scared:'מפחד',knew:'ידעה',met:'נפגשנו',said:'אמר',everyone:'כולם',hard:'קשה',pretty:'יפה',sure:'בטוח',head:'ראש',hello:'שלום',little:'קטן',pebbles:'חלוקי אבן',throwing:'זורק',wonder:'לתהות',young:'צעירים',first:'הראשונה',saw:'ראיתי',see:'לראות',run:'לברוח',told:'אמר',talked:'דיבר',marry:'להתחתן',choose:'לבחור',white:'לבנה',somewhere:'איפשהו',baby:'מותק',just:'רק',know:'לדעת',come:'לבוא',never:'אף פעם',city:'עיר',dead:'מת',sneak:'להתגנב',quiet:'שקט',keep:'לשמור',out:'בחוץ'};
+const LEARNED=new Set(W.map(w=>w[0]).concat(['begging','waiting']));
+const lookup=w=>{const x=w.toLowerCase().replace(/[’']/g,"'").replace(/^'+|'+$/g,'');if(GL[x])return[x,GL[x]];for(const suf of['s','es','ed','d','ing']){if(x.endsWith(suf)){const b=x.slice(0,-suf.length);if(GL[b])return[b,GL[b]]}}return null};
+
+const S=[];
+S.push({t:'start'});
+S.push({t:'info',h:`<div class="kicker">Step 1 · Meet the song</div><h2>Love Story by Taylor Swift</h2>
+<div class="facts"><div><b>2008</b>The year it came out, on the album <i>Fearless</i></div><div><b>2021</b>Taylor re-recorded it as <i>Love Story (Taylor's Version)</i></div></div>
+<div class="box">Taylor Swift wrote this song when she was a teenager. She was in love with a boy, but her family and friends didn't like him. She thought about the most famous love story in the world: <b>Romeo and Juliet</b>. But she wanted a <b>different ending</b>.</div>
+<div class="box rtl">טיילור סוויפט כתבה את השיר כשהייתה נערה. היא התאהבה בבחור שהמשפחה והחברים שלה לא אהבו, וחשבה על סיפור האהבה המפורסם בעולם: רומיאו ויוליה. אבל היא רצתה סוף אחר.</div>`,b:'Learn the words'});
+S.push({t:'cards'});
+[[0,[3,0,8]],[1,[7,1,2]],[3,[3,5,9]],[4,[0,6,4]],[7,[7,8,1]],[9,[2,9,5]]].forEach(([w,o],n)=>{
+ S.push({t:'mc',sec:'Words',he:1,k:`Words · ${n+1} of 6`,q:`What does <b>${W[w][0]}</b> mean?`,o:o.map(i=>W[i][1]),a:o.indexOf(w)});
+});
+S.push({t:'info',yt:1,h:`<div class="kicker">Step 2 · Listen</div><h2>Play the song</h2><p>Press play on the video at the top and listen to the whole song. Think about this question:</p><div class="box g"><b>What happens in the story? Who is in it, where are they, and how does it end?</b></div><p style="font-size:15px;color:var(--soft)">Press play on the video at the top.</p>`,b:"I listened. Ask me!"});
+[
+ ['When and where did the girl first see the boy?',['in winter, at school','in summer, at a party','at a concert in the city'],1],
+ ['Who did not want them to be together?',['her best friend','his mother','her father'],2],
+ ['Where did they meet in secret?',['in a garden outside the town','on the beach','in her bedroom'],0],
+ ['How does the song end?',['The boy leaves the town forever.','The boy comes back with a ring and has talked to her father.','The girl decides to forget him.'],1]
+].forEach(([q,o,a],n)=>S.push({t:'mc',sec:'Listening',k:`Listening · ${n+1} of 4`,q,o,a,peek:LISTEN}));
+S.push({t:'studio'});
+S.push({t:'info',h:`<div class="kicker">Step 4 · What does it mean?</div><h2>Verse by verse, in Hebrew</h2>${MEANING}<p style="font-size:15px;color:var(--soft)">This is the meaning of the song in our own words, not a word-for-word translation.</p>`,b:'Go deeper'});
+S.push({t:'info',h:`<div class="kicker">Step 5 · Go deeper</div><h2>Shakespeare vs. Taylor</h2>
+<div class="vs"><div class="a"><h3>Romeo and Juliet</h3>A play by William Shakespeare, about 1595. Two young lovers from families that hate each other. At the end, both of them <b>die</b>.</div><div class="b"><h3>Love Story</h3>A song by Taylor Swift, 2008. Two young lovers and a father who says no. At the end, he gives her a <b>ring</b>. They will get married.</div></div>
+<div class="box" style="margin-top:12px"><b>The Scarlet Letter</b> is an old American novel (1850). In the book, a woman must wear a red letter "A" because the town thinks her love was wrong. In the song, it is a symbol of a love that other people don't accept.</div>
+<div class="box rtl">טיילור לוקחת את הטרגדיה הכי מפורסמת בעולם, ומשנה לה את הסוף. השאלה הגדולה: למה?</div>`,b:'Answer the questions'});
+[
+ ['Who wrote Romeo and Juliet?',['Taylor Swift','William Shakespeare','Nathaniel Hawthorne'],1],
+ ["How is the song's ending different from the play's ending?",['In the song, the ending is happy.','In the song, both lovers die.','There is no difference.'],0],
+ ['Why does the song mention The Scarlet Letter?',['Because Juliet writes him a red letter.','It is the name of the party.','It is a symbol of a love that other people think is wrong.'],2],
+ ['Why do you think Taylor changed the ending?',['She wanted to show that young love can win.','She never read the play.','The play is too short.'],0]
+].forEach(([q,o,a],n)=>S.push({t:'mc',sec:'Think deeper',k:`Think deeper · ${n+1} of 4`,q,o,a}));
+S.push({t:'info',h:`<div class="kicker">Step 6 · Grammar</div><h2>Telling a story: past simple</h2>
+<div class="box">When we tell a story about the past, we use the <b>past simple</b>. Many common verbs are <b>irregular</b>. You must remember them!</div>
+<div class="facts">${[['see','saw'],['meet','met'],['say','said'],['come','came'],['write','wrote'],['speak','spoke']].map(([a,b])=>`<div>${a} →<b>${b}</b></div>`).join('')}</div>`,b:"Let's practise"});
+[
+ ['Taylor Swift','write','"Love Story" when she was a teenager.',['wrote']],
+ ['The girl first','see','the boy at a summer party.',['saw']],
+ ['Her father','say','that he didn\'t like the boy.',['said']],
+ ['They','meet','in a secret garden outside the town.',['met']],
+ ['One day the boy','come','back with a ring.',['came']],
+ ['He','speak','to her father, and her father agreed.',['spoke']]
+].forEach(([a,v,b,ans],n)=>S.push({t:'gap',sec:'Grammar',k:`Grammar · ${n+1} of 6`,a,v,b,ans}));
+S.push({t:'end'});
+
+const scored=S.filter(s=>s.sec);
+const TOTAL=scored.length;
+const KEY='ls1';
+let st={i:0,name:'',ans:{}};
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.ans&&sv.i<S.length)st=sv}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const lyr=()=>{let L;try{L=JSON.parse(localStorage.getItem(KEY+'lyr')||'null')}catch(e){L=window.__l}L=L||window.__l||{text:'',tr:{}};L.tr=L.tr||{};L.ts=L.ts||{};return L};
+const saveLyr=L=>{window.__l=L;try{localStorage.setItem(KEY+'lyr',JSON.stringify(L))}catch(e){}};
+const IDS=['8xg3vE8Ie_E','lEMeFbxUZks'];let vi=0,P=null,ytOK=false,ytLoading=false,useAudio=false,tick=null,stopAt=null;
+const ytFail=()=>{ytOK=false;document.querySelector('.ytbox').hidden=!P;const e=$('yterr');e.hidden=false;e.innerHTML=`הסרטון לא נטען כאן. אפשר <a href="https://www.youtube.com/results?search_query=${Q('Taylor Swift Love Story')}" target="_blank" rel="noopener">לפתוח את השיר ביוטיוב</a>, או להדביק כאן קישור אחר של השיר מיוטיוב:<input type="text" id="yurl" placeholder="https://youtu.be/...">`;
+ $('yurl').addEventListener('change',ev=>{const mm=ev.target.value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);if(mm&&P){e.hidden=true;document.querySelector('.ytbox').hidden=false;IDS.push(mm[1]);vi=IDS.length-1;try{P.cueVideoById(mm[1])}catch(x){}}})};
+function loadYT(){if(P||ytLoading)return;ytLoading=true;
+ window.onYouTubeIframeAPIReady=()=>{P=new YT.Player('yt',{videoId:IDS[0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ytOK=true;document.querySelectorAll('.needa').forEach(b=>b.hidden=false)},onError:()=>{vi++;if(vi<IDS.length){try{P.cueVideoById(IDS[vi])}catch(e){ytFail()}}else ytFail()}}})};
+ const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=ytFail;document.head.append(sc);
+ setTimeout(()=>{if(!P)ytFail()},12000)}
+const MD={a:()=>useAudio||!ytOK,ok:()=>MD.a()?!!window.__song:ytOK,
+ time:()=>MD.a()?$('au')?.currentTime||0:P.getCurrentTime(),seek:t=>MD.a()?($('au').currentTime=t):P.seekTo(t,true),
+ play:()=>MD.a()?$('au')?.play().catch(()=>{}):P.playVideo(),pause:()=>MD.a()?$('au')?.pause():P.pauseVideo(),
+ paused:()=>MD.a()?($('au')?.paused??true):P.getPlayerState()!==1,
+ rate:()=>MD.a()?($('au')?.playbackRate||1):P.getPlaybackRate(),setRate:r=>MD.a()?($('au').playbackRate=r):P.setPlaybackRate(r)};
+setInterval(()=>{try{tick&&tick()}catch(e){}},250);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const correct=()=>scored.filter(s=>st.ans[S.indexOf(s)]?.ok).length;
+const foot=h=>{$('act').innerHTML=h};
+const upd=()=>{$('pts').textContent=correct()+' / '+TOTAL};
+const next=()=>{st.i++;save();draw();scrollTo(0,0)};
+
+function draw(){
+ const s=S[st.i],m=$('scr');
+ tick=null;const vis=s.t==='studio'&&!st.editLyr&&lyr().text||s.yt||s.sec==='Listening';$('ytwrap').hidden=!vis;if(vis)loadYT();else if(ytOK)try{P.pauseVideo()}catch(e){}
+ $('bar').hidden=st.i===0;
+ $('prog').style.width=Math.round(st.i/(S.length-1)*100)+'%';
+ upd();
+ if(s.t==='start'){
+  m.innerHTML=`<div class="hero"><span class="tag">Songs unit · Lesson 1</span><h1>Love Story</h1><p>Taylor Swift took the most famous love story in the world and changed the ending. Listen, learn and find out why.</p>${ART}</div>
+  <label class="lbl" for="nm">Your name</label><input type="text" id="nm" autocomplete="name" value="${esc(st.name)}" placeholder="First and last name">`;
+  foot(`<button id="go" ${st.name.trim()?'':'disabled'}>Start the lesson</button>`);
+  $('nm').addEventListener('input',e=>{st.name=e.target.value;$('go').disabled=!st.name.trim();save()});
+  $('go').onclick=next;
+ }
+ else if(s.t==='studio'){
+  const L=lyr();
+  if(!L.text||st.editLyr){
+   m.innerHTML=`<div class="kicker">Step 3 · Lyrics studio</div><h2>Bring the lyrics in</h2>
+   <div class="how rtl"><b>איך מכניסים את המילים:</b><ol><li>לוחצים על <a href="https://genius.com/search?q=${Q('Love Story Taylor Swift')}" target="_blank" rel="noopener">חיפוש המילים ב-Genius</a> ופותחים את השיר.</li><li>מסמנים את כל המילים ומעתיקים.</li><li>חוזרים לכאן ומדביקים בתיבה.</li></ol></div>
+   <label class="lbl" for="lyr">Paste the lyrics here</label><textarea id="lyr" placeholder="Paste the song lyrics here…">${esc(L.text||'')}</textarea>`;
+   foot(`<div class="btns"><button class="alt" id="skip">Skip for now</button><button id="ok">Open the studio</button></div>`);
+   $('skip').onclick=()=>{st.editLyr=0;next()};
+   $('ok').onclick=()=>{const v=$('lyr').value.trim();if(!v){$('lyr').focus();return}L.text=v;saveLyr(L);st.editLyr=0;save();draw();scrollTo(0,0)};
+   return;
+  }
+  const lines=L.text.split(/\r?\n/).map(x=>x.trim());
+  const real=[];let html='';
+  lines.forEach((ln,i)=>{
+   if(!ln)return;
+   if(/^\[.*\]$/.test(ln)||/^(verse|chorus|bridge|pre-chorus|outro|intro)\b/i.test(ln)&&ln.length<30){html+=`<div class="sec">${esc(ln.replace(/^\[|\]$/g,''))}</div>`;return}
+   if(/contributors|translations|embed$|^you might also like/i.test(ln))return;
+   real.push(i);
+   const en=ln.split(/(\s+)/).map(tok=>{const core=tok.match(/[A-Za-z’']+/);if(!core)return esc(tok);const h=lookup(core[0]);if(!h)return esc(tok);const lv=LEARNED.has(h[0]);return `<button class="w${lv?' lv':''}" data-he="${esc(h[1])}">${esc(tok)}</button>`}).join('');
+   const tr=L.tr[i]||'';
+   html+=`<div class="ln${tr?' done':''}" id="ln${i}"><div class="lb"><button data-say="${i}">Hear it</button><button class="needa${L.ts[i]!=null?' set':''}" data-mark="${i}" hidden>${L.ts[i]!=null?'Start: '+fmt(L.ts[i]):'Mark start'}</button><button class="needa" data-play="${i}" hidden>Play line</button></div><div class="en">${en}</div><input type="text" data-i="${i}" value="${esc(tr)}" placeholder="התרגום שלי…" aria-label="My translation"></div>`;
+  });
+  const cnt=()=>real.filter(i=>(L.tr[i]||'').trim()).length;
+  m.innerHTML=`<div class="kicker">Step 3 · Lyrics studio</div><h2>Translate the song</h2>
+  <div class="studio-top"><div class="ring" id="ring"><span id="rc"></span></div><div class="rtl" style="flex:1">כתבי תרגום משלך לכל שורה. לחיצה על מילה מודגשת מראה מה היא אומרת. הכול נשמר אוטומטית בטלפון.</div></div>
+  <div class="legend"><span style="background:#f7d6de">words from today</span><span style="background:#fdf1d2">helpful words</span></div>
+  <div class="player"><b>Song controls</b><div class="rtl" style="font-size:15px;margin-top:4px">השיר מתנגן בסרטון למעלה. כשמתחילה שורה, לחצי Mark start, ואז Play line ישמיע אותה שוב ושוב. אם הסרטון לא עובד ויש לך את השיר כקובץ MP3, אפשר לבחור אותו כאן.</div>
+  <label class="filebtn" style="margin-top:10px">Choose the song file<input type="file" id="af" accept="audio/*"></label>
+  <div id="pl" hidden><audio id="au" controls preload="auto"></audio><div class="row"><button id="b5">Back 5 sec</button><button id="pp">Play / pause</button><button id="sl">Slow: off</button></div></div></div>
+  ${html}<div class="small-btns"><button class="alt" id="ed">Edit lyrics</button><button class="alt" id="clr">Clear my translation</button></div>`;
+  const ring=()=>{const n=cnt(),p=real.length?Math.round(n/real.length*100):0;$('ring').style.setProperty('--p',p);$('rc').textContent=n+'/'+real.length;st.tl=[n,real.length];save()};
+  ring();
+  m.querySelectorAll('.w').forEach(b=>b.onclick=()=>{const t=b.querySelector('b');if(t)t.remove();else{const x=document.createElement('b');x.textContent=b.dataset.he;b.append(x)}});
+  m.querySelectorAll('.ln input').forEach(inp=>inp.addEventListener('input',()=>{L.tr[inp.dataset.i]=inp.value;saveLyr(L);inp.parentNode.classList.toggle('done',!!inp.value.trim());ring()}));
+  const au=$('au');
+  const showA=()=>{$('pl').hidden=false;m.querySelectorAll('.needa').forEach(b=>b.hidden=false)};
+  if(window.__song){au.src=window.__song;showA()}
+  if(ytOK)m.querySelectorAll('.needa').forEach(b=>b.hidden=false);
+  $('af').onchange=e=>{const f=e.target.files[0];if(!f)return;if(window.__song)URL.revokeObjectURL(window.__song);window.__song=URL.createObjectURL(f);au.src=window.__song;useAudio=true;showA();au.play().catch(()=>{})};
+  $('b5').onclick=()=>MD.seek(Math.max(0,MD.time()-5));
+  $('pp').onclick=()=>{stopAt=null;MD.paused()?MD.play():MD.pause()};
+  $('sl').onclick=()=>{const s=MD.rate()===1?.75:1;MD.setRate(s);$('sl').textContent='Slow: '+(s<1?'on':'off')};
+  const marks=()=>real.filter(i=>L.ts[i]!=null).sort((a,b)=>L.ts[a]-L.ts[b]);
+  tick=()=>{if(!MD.ok())return;const t=MD.time();if(stopAt!=null&&t>=stopAt){MD.pause();stopAt=null}
+   const mk=marks();let cur=null;mk.forEach(i=>{if(L.ts[i]<=t)cur=i});m.querySelectorAll('.ln.now').forEach(x=>x.classList.remove('now'));if(cur!=null&&!MD.paused())$('ln'+cur)?.classList.add('now')};
+  m.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{if(!MD.ok())return;const i=b.dataset.mark;L.ts[i]=Math.max(0,MD.time()-.3);saveLyr(L);b.classList.add('set');b.textContent='Start: '+fmt(L.ts[i])});
+  m.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const i=+b.dataset.play;if(L.ts[i]==null){b.textContent='Mark start first';setTimeout(()=>b.textContent='Play line',1500);return}
+   const nx=marks().find(j=>L.ts[j]>L.ts[i]);MD.seek(L.ts[i]);stopAt=nx!=null?L.ts[nx]:L.ts[i]+7;MD.play()});
+  const syn=window.speechSynthesis;
+  m.querySelectorAll('[data-say]').forEach(b=>{if(!syn){b.hidden=true;return}b.onclick=()=>{try{syn.cancel();const u=new SpeechSynthesisUtterance(lines[b.dataset.say]);u.lang='en-US';u.rate=.85;const v=syn.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||syn.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;syn.speak(u)}catch(e){b.hidden=true}}});
+  $('ed').onclick=()=>{st.editLyr=1;draw();scrollTo(0,0)};
+  $('clr').onclick=()=>{if($('clr').dataset.sure){L.tr={};saveLyr(L);draw()}else{$('clr').dataset.sure=1;$('clr').textContent='Tap again to clear'}};
+  foot(`<button id="go">Next: what does it mean?</button>`);$('go').onclick=next;
+ }
+ else if(s.t==='info'){m.innerHTML=s.h;foot(`<button id="go">${s.b}</button>`);$('go').onclick=next}
+ else if(s.t==='cards'){
+  m.innerHTML=`<div class="kicker">Words from the song</div><h2>Learn 10 words</h2><p>Tap each card to see the meaning. Then there is a quiz!</p><div class="cards">${W.map(([e],i)=>`<button class="flip" data-i="${i}"><strong>${e}</strong></button>`).join('')}</div>`;
+  m.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{const w=W[b.dataset.i];b.classList.toggle('on');b.innerHTML=b.classList.contains('on')?`<span class="he">${w[1]}</span><small>${w[2]}</small>`:`<strong>${w[0]}</strong>`});
+  foot(`<button id="go">I'm ready for the quiz</button>`);$('go').onclick=next;
+ }
+ else if(s.t==='mc'){
+  m.innerHTML=`<div class="kicker">${s.k}</div><h2>${s.q}</h2>${s.o.map((o,j)=>`<button class="opt${s.he?' he':''}" data-j="${j}">${o}</button>`).join('')}<div class="fb" id="fb" aria-live="polite"></div>${s.peek?`<details><summary>Listen again</summary>${s.peek}</details>`:''}`;
+  const show=()=>{const a=st.ans[st.i];m.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j===s.a)b.classList.add('right');else if(j===a.v)b.classList.add('wrong')});
+   $('fb').className='fb '+(a.ok?'ok':'no');$('fb').textContent=a.ok?'Correct! +1':'Not this time. The right answer is in green.';
+   foot(`<button id="go">Next</button>`);$('go').onclick=next;upd()};
+  if(st.ans[st.i])show();else{foot(`<button disabled>Choose an answer</button>`);
+   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=+b.dataset.j;st.ans[st.i]={v,ok:v===s.a};save();show()})}
+ }
+ else if(s.t==='gap'){
+  m.innerHTML=`<div class="kicker">${s.k}</div><h2>Write the verb in the past simple</h2><p class="gap">${s.a} ______ <b style="color:var(--r)">(${s.v})</b> ${s.b}<input type="text" id="g" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Type here"></p><div class="fb" id="fb" aria-live="polite"></div>`;
+  const g=$('g');
+  const show=()=>{const a=st.ans[st.i];g.value=a.v;g.disabled=true;g.className=a.ok?'right':'wrong';
+   $('fb').className='fb '+(a.ok?'ok':'no');$('fb').textContent=a.ok?'Correct! +1':'The answer is: '+s.ans[0];
+   foot(`<button id="go">Next</button>`);$('go').onclick=next;upd()};
+  if(st.ans[st.i])show();else{
+   foot(`<button id="ck" disabled>Check</button>`);
+   g.addEventListener('input',()=>$('ck').disabled=!g.value.trim());
+   const check=()=>{if(!g.value.trim())return;st.ans[st.i]={v:g.value.trim(),ok:s.ans.includes(norm(g.value))};save();show()};
+   $('ck').onclick=check;g.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  }
+ }
+ else if(s.t==='end'){
+  const c=correct(),pct=Math.round(c/TOTAL*100);
+  const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  const title=pct>=90?'Superstar':pct>=70?'Headliner':pct>=50?'Rising star':'Keep practising';
+  const secs=[...new Set(scored.map(s=>s.sec))].map(n=>{const q=scored.filter(s=>s.sec===n);return[n,q.filter(s=>st.ans[S.indexOf(s)]?.ok).length,q.length]});
+  const now=new Date();const d=now.toLocaleDateString('en-GB')+' '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const miss=scored.filter(s=>!st.ans[S.indexOf(s)]?.ok);
+  m.innerHTML=`<div class="cert"><div class="kicker">Songs unit · Lesson 1 · Love Story</div><h2 style="margin:0">${esc(st.name)}</h2><div class="big">${pct}</div><div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p style="font-weight:700;margin:6px 0 0">${title} · ${c} of ${TOTAL} correct</p><p style="font-size:14px;margin:4px 0 0">${d}</p></div>
+  <div class="rows" style="margin-top:16px">${secs.map(([n,a,b])=>`<div><div class="t"><span>${n}</span><b>${a} / ${b}</b></div><div class="b2"><i style="width:${a/b*100}%"></i></div></div>`).join('')}</div>
+  ${st.tl&&st.tl[0]?`<p style="font-weight:700;margin-top:12px">Lyrics studio: ${st.tl[0]} of ${st.tl[1]} lines translated</p>`:''}<p style="font-weight:700;margin-top:16px">Take a screenshot of this screen and send it to your teacher.</p>
+  ${miss.length?`<h2 style="font-size:22px;margin-top:18px">Check your mistakes</h2>${miss.map(s=>{const a=st.ans[S.indexOf(s)];return s.t==='gap'?`<div class="miss">${s.a} <b style="color:var(--ok)">${s.ans[0]}</b> ${s.b}<br><span style="color:var(--no)">You wrote: ${esc(a?.v||'')}</span></div>`:`<div class="miss">${s.q}<br><b style="color:var(--ok)">${s.o[s.a]}</b></div>`}).join('')}`:''}
+  <h2 style="font-size:22px;margin-top:18px">Homework: your ending</h2><p>Imagine a different ending to the song. What happened? Write 5–6 sentences in the past simple. Use at least 3 words from today.</p>`;
+  foot(`<div class="btns"><button class="alt" id="again">Try again</button><button id="top">Back to top</button></div>`);
+  $('again').onclick=()=>{st={i:1,name:st.name,ans:{}};save();draw();scrollTo(0,0)};
+  $('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+ }
+}
+draw();
+}
+</script>
+</body>
+</html>
