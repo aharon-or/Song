@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mishna in English</title>
-<meta name="claude:search" content="An English lesson app for kids that teaches the first mishna of Bava Kamma (the four main kinds of damage: ox, pit, eater and fire) in simple English. Three short lessons with word cards, listening buttons, quizzes, sentence building and judge-the-case questions, ending with a score screen. Bright teal and fire-orange design with a drawn field scene.">
+<meta name="claude:search" content="A daily 15-minute English program for kids built on Bava Kamma chapter 1: a 14-day map with a warm-up review of earlier words, the mishna read aloud in simple English, new word cards, matching, listening and spelling games, grammar practice and a speed round, plus a weekly 30-minute challenge day with a test. Wrong answers give a hint and come back later; points, stars and a day streak, and a parent screen with progress. Bright teal and fire-orange design with a drawn field scene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -91,34 +91,60 @@ input[type=text]{font-family:inherit;font-size:18px;width:100%;min-height:52px;p
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .alt{background:var(--card);color:var(--t);}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.bar .sec{font-size:14px;font-weight:700;white-space:nowrap}
+.he-sub{font-size:20px;font-weight:700;margin-top:-6px}
+.plan{padding-inline-start:22px;margin:0 0 14px}.plan li{margin-bottom:4px}
+.bigw{font-size:30px;font-weight:800;display:inline-block;margin:6px 0}
+.line.heard{border-color:var(--ok)}
+.mish.small{font-size:17px;line-height:1.8}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.tile{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;min-height:54px;font-size:18px}
+.tile.sel{border-color:var(--f);background:light-dark(#fff0e8,#3a2418)}
+.tile.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);opacity:.6}
+.shake{animation:sh .4s;border-color:var(--no)!important;background:var(--nob)!important}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.chip.good{border-color:var(--ok);background:var(--okb)}
+.glow{box-shadow:0 0 0 4px var(--sun);border-color:var(--sun)}
+.ans.col,.pool.col{flex-direction:column;align-items:stretch}
+.ans.col .chip,.pool.col .chip{width:100%;text-align:left;justify-content:flex-start;font-size:17px}
+.spell{display:flex;gap:6px;justify-content:center;margin:14px 0;direction:ltr;flex-wrap:wrap}
+.spell span{width:40px;height:50px;border-bottom:4px solid var(--t);display:grid;place-items:center;font-size:28px;font-weight:700}
+.spell span.on{color:var(--t)}
+.chip.letter{min-width:50px;font-size:24px;text-transform:lowercase}
+.bigsay{min-height:72px;font-size:24px;background:var(--f);border-color:var(--f);margin-bottom:12px}
+.speedtop{display:flex;justify-content:space-between;font-size:24px;font-weight:800;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid2 .opt{text-align:center;min-height:64px;margin:0}
+.q.center{text-align:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.facts div,.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.facts b,.stat b{display:block;font:700 26px Fredoka,Heebo,sans-serif;color:var(--t)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat b{font-size:21px}
+.wk{margin:18px 0 8px;font-size:17px;color:var(--soft)}
+.map{display:grid;gap:8px}
+.node{justify-content:flex-start;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:400;gap:12px;padding:8px 12px}
+.node:nth-child(even){margin-inline-start:28px}
+.node .dot{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:var(--line);color:var(--soft)}
+.node.did .dot{background:var(--t);color:#fff}
+.node.now{border-color:var(--f)}.node.now .dot{background:var(--f);color:#fff}
+.node.lock{opacity:.55}
+.node .nt b{display:block;font-size:16px}.node .nt small{color:var(--sun);font-size:15px;letter-spacing:1px}
+.node.lock .nt small,.node.now .nt small{color:var(--soft);letter-spacing:0}
+.pbtns{display:grid;gap:10px;margin-top:12px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;user-select:all}
+.tbl td,.tbl th{font-size:15px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="bar" id="bar" hidden><button id="home" type="button" aria-label="חזרה לדף הבית">⌂</button><div class="p"><i id="prog"></i></div><b id="pts">0</b></div>
-  <main id="main"></main>
+  <div class="bar" id="bar" hidden><button id="home" type="button" aria-label="חזרה למפה">⌂</button><span class="sec" id="sec"></span><div class="p"><i id="prog"></i></div><b id="pts">0</b></div>
+  <main id="main"><p>טוען...</p></main>
   <div class="foot" id="foot" hidden><div id="footin"></div></div>
 </div>
-<script>
-{
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(k,d){try{const v=localStorage.getItem('mishna-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mishna-'+k,JSON.stringify(v))}catch(e){}}};
-
-/* ---------- speech ---------- */
-let voice=null;
-const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/female|samantha|google/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-const key=t=>{let h=5381;for(const c of t.trim())h=(h*33+c.codePointAt(0))>>>0;return h.toString(16)};
-const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
-const player=new Audio();
-const say=t=>{try{player.pause();player.onerror=()=>tts(t);player.src='audio/'+key(t)+'.mp3';const p=player.play();if(p&&p.catch)p.catch(()=>tts(t))}catch(e){tts(t)}};
-const sayBtn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="שמע">🔊</button>`;
-const line=(en,he)=>`<div class="line">${sayBtn(en)}<div class="txt"><span class="en">${esc(en)}</span>${he?`<span class="he">${esc(he)}</span>`:''}</div></div>`;
-
-/* ---------- picture ---------- */
-const ART=`<svg viewBox="0 0 520 260" role="img" aria-label="A field with an ox, a goat eating flowers, an open pit and a small fire">
+<script>const ART=`<svg viewBox="0 0 520 260" role="img" aria-label="A field with an ox, a goat eating flowers, an open pit and a small fire">
 <rect width="520" height="260" fill="#8fd3e8"/><circle cx="450" cy="50" r="28" fill="#ffc93c"/>
 <path d="M0 150 Q130 120 260 148 T520 140 V260 H0Z" fill="#7cc35a"/><path d="M0 190 Q160 170 300 192 T520 186 V260 H0Z" fill="#5aa845"/>
 <g transform="translate(40 118)"><ellipse cx="62" cy="40" rx="52" ry="30" fill="#7a4a2a"/><rect x="22" y="58" width="12" height="34" rx="4" fill="#5e3820"/><rect x="44" y="60" width="12" height="32" rx="4" fill="#5e3820"/><rect x="74" y="60" width="12" height="32" rx="4" fill="#5e3820"/><rect x="94" y="58" width="12" height="34" rx="4" fill="#5e3820"/>
@@ -132,221 +158,8 @@ const ART=`<svg viewBox="0 0 520 260" role="img" aria-label="A field with an ox,
 <text x="44" y="8" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#16211f" text-anchor="middle">eater</text></g>
 <g transform="translate(450 150)"><path d="M0 50 C-6 26 14 22 8 0 C28 16 34 30 30 50 Z" fill="#ff6b2c"/><path d="M8 50 C6 38 16 34 14 22 C24 32 26 40 22 50Z" fill="#ffc93c"/><rect x="-6" y="48" width="44" height="8" rx="4" fill="#6b3b1f"/>
 <text x="16" y="80" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#16211f" text-anchor="middle">fire</text></g>
-</svg>`;
-
-const MISH='אַרְבָּעָה אֲבוֹת נְזִיקִין: הַשּׁוֹר וְהַבּוֹר וְהַמַּבְעֶה וְהַהֶבְעֵר. לֹא הֲרֵי הַשּׁוֹר כַּהֲרֵי הַמַּבְעֶה, וְלֹא הֲרֵי הַמַּבְעֶה כַּהֲרֵי הַשּׁוֹר; וְלֹא זֶה וָזֶה שֶׁיֵּשׁ בָּהֶן רוּחַ חַיִּים כַּהֲרֵי הָאֵשׁ שֶׁאֵין בּוֹ רוּחַ חַיִּים; וְלֹא זֶה וָזֶה שֶׁדַּרְכָּן לֵילֵךְ וּלְהַזִּיק כַּהֲרֵי הַבּוֹר שֶׁאֵין דַּרְכּוֹ לֵילֵךְ וּלְהַזִּיק. הַצַּד הַשָּׁוֶה שֶׁבָּהֶן שֶׁדַּרְכָּן לְהַזִּיק וּשְׁמִירָתָן עָלֶיךָ, וּכְשֶׁהִזִּיק חָב הַמַּזִּיק לְשַׁלֵּם תַּשְׁלוּמֵי נֶזֶק בְּמֵיטַב הָאָרֶץ.';
-
-/* ---------- lessons ---------- */
-const FOUR=['The ox','The pit','The eater','The fire'];
-const L=[
-{title:'Four main damages',he:'ארבעה אבות נזיקין',steps:[
- {t:'read',b:'בוא נלמד מילים',h:`<div class="kicker">שיעור 1 · פרק א, משנה א</div><h2>ארבעה אבות נזיקין</h2>
- <div class="mish">אַרְבָּעָה אֲבוֹת נְזִיקִין: הַשּׁוֹר וְהַבּוֹר וְהַמַּבְעֶה וְהַהֶבְעֵר.</div>
- <p>ככה זה נשמע באנגלית. לחץ על 🔊 כדי לשמוע:</p>
- ${line('There are four main kinds of damage.','יש ארבעה סוגים ראשיים של נזק.')}
- ${line('The ox, the pit, the eater, and the fire.','השור, הבור, המבעה וההבער (האש).')}
- <div class="box y"><b>למה "אבות"?</b> אבא הוא הראשי במשפחה. "אבות נזיקין" הם ארבעת הנזקים הראשיים, ולכל אחד יש "ילדים" (תולדות) שדומים לו. באנגלית אומרים <span class="en">main</span> = ראשי.</div>`},
- {t:'cards',words:[['four','ארבע','4️⃣'],['ox','שור','🐂'],['pit','בור','🕳️'],['fire','אש','🔥'],['eat','לאכול','😋'],['damage','נזק','💥'],['field','שדה','🌾'],['main','ראשי','⭐']]},
- {t:'mc',sec:'מילים',q:'What does <b>ox</b> mean?',o:['שור','כלב','סוס'],a:0},
- {t:'mc',sec:'מילים',q:'What does <b>pit</b> mean?',o:['קיר','בור','גשר'],a:1},
- {t:'mc',sec:'מילים',q:'What does <b>fire</b> mean?',o:['מים','רוח','אש'],a:2},
- {t:'mc',sec:'מילים',q:'What does <b>damage</b> mean?',o:['נזק','מתנה','משחק'],a:0},
- {t:'mc',sec:'מילים',q:'What does <b>field</b> mean?',o:['בית','שדה','רחוב'],a:1},
- {t:'mc',sec:'מילים',q:'איך אומרים באנגלית <b>ארבע</b>?',o:['for','four','fire'],a:1,en:1,ex:'<span class="en">four</span> = 4. <span class="en">for</span> נשמע אותו דבר, אבל זה "בשביל".'},
- {t:'read',b:'בוא נהיה שופטים',h:`<div class="kicker">ארבעת האבות</div><h2>Meet the four</h2>
- <div class="four">
- <div><div class="e">🐂</div><b>The ox</b>שור שנוגח (קֶרֶן)</div>
- <div><div class="e">🕳️</div><b>The pit</b>בור ברחוב</div>
- <div><div class="e">🐐</div><b>The eater</b>בהמה שאוכלת (שֵׁן)</div>
- <div><div class="e">🔥</div><b>The fire</b>אש שמתפשטת</div></div>
- ${line('The ox is big and strong. The ox pushes a cow.','השור גדול וחזק. השור דוחף פרה.')}
- ${line('A man digs a pit in the street. A donkey falls into the pit.','אדם חופר בור ברחוב. חמור נופל לתוך הבור.')}
- ${line('A goat walks into a field. The goat eats the flowers.','עז נכנסת לשדה. העז אוכלת את הפרחים.')}
- ${line('A man makes a fire. The wind takes the fire to the field.','אדם מדליק אש. הרוח לוקחת את האש אל השדה.')}
- <div class="box y"><b>מה זה "מַבְעֶה"?</b> בגמרא יש מחלוקת: רב אומר שזה אדם שמזיק, ושמואל אומר שזו בהמה שאוכלת (שן). אנחנו נלמד כמו שמואל, ולכן נקרא לו <span class="en">the eater</span> = האוכל.</div>`},
- {t:'mc',sec:'שופט',q:'<span class="en">An ox pushes a cow. The cow is hurt.</span><br>Which damage is it?',o:FOUR,a:0,en:1},
- {t:'mc',sec:'שופט',q:'<span class="en">A man digs a pit. A donkey falls in.</span><br>Which damage is it?',o:FOUR,a:1,en:1},
- {t:'mc',sec:'שופט',q:'<span class="en">The wind takes a fire to a field. The field burns.</span><br>Which damage is it?',o:FOUR,a:3,en:1},
- {t:'mc',sec:'שופט',q:'<span class="en">A cow walks into a garden. The cow eats the apples.</span><br>Which damage is it?',o:FOUR,a:2,en:1},
- {t:'read',b:'בוא נתרגל',h:`<div class="kicker">דקדוק</div><h2>a / an, one / two</h2>
- <div class="box"><b>a או an?</b> לפני מילה שמתחילה בצליל של <span class="en">a e i o u</span> אומרים <span class="en"><b>an</b></span>. לפני כל השאר אומרים <span class="en"><b>a</b></span>.</div>
- ${line('an ox, an apple, an egg','שור, תפוח, ביצה')}
- ${line('a pit, a fire, a cow','בור, אש, פרה')}
- <div class="box"><b>רבים:</b> בדרך כלל מוסיפים <span class="en">s</span>. אבל <span class="en">ox</span> הוא מיוחד!</div>
- ${line('one pit, two pits','בור אחד, שני בורות')}
- ${line('one fire, two fires','אש אחת, שתי שריפות')}
- ${line('one ox, two oxen!','שור אחד, שני שוורים')}`},
- {t:'mc',sec:'דקדוק',q:'<span class="en">There is ___ ox in the field.</span>',o:['a','an'],a:1,en:1},
- {t:'mc',sec:'דקדוק',q:'<span class="en">There is ___ pit in the street.</span>',o:['a','an'],a:0,en:1},
- {t:'mc',sec:'דקדוק',q:'<span class="en">I see two ___.</span> (ox)',o:['oxs','oxes','oxen'],a:2,en:1},
- {t:'order',sec:'משפטים',he:'השור גדול.',s:'The ox is big'},
- {t:'order',sec:'משפטים',he:'העז אוכלת את הפרחים.',s:'The goat eats the flowers'},
- {t:'order',sec:'משפטים',he:'יש ארבעה נזקים ראשיים.',s:'There are four main damages'}
-]},
-{title:'Not the same',he:'לא הרי זה כהרי זה',steps:[
- {t:'read',b:'בוא נלמד מילים',h:`<div class="kicker">שיעור 2 · פרק א, משנה א</div><h2>לא הֲרֵי זה כהֲרֵי זה</h2>
- <div class="mish">לֹא הֲרֵי הַשּׁוֹר כַּהֲרֵי הַמַּבְעֶה... וְלֹא זֶה וָזֶה שֶׁיֵּשׁ בָּהֶן רוּחַ חַיִּים כַּהֲרֵי הָאֵשׁ... וְלֹא זֶה וָזֶה שֶׁדַּרְכָּן לֵילֵךְ וּלְהַזִּיק כַּהֲרֵי הַבּוֹר...</div>
- ${line('The ox is not like the eater.','השור לא כמו המבעה.')}
- ${line('The ox and the eater are alive. The fire is not alive.','השור והמבעה חיים. האש לא חיה.')}
- ${line('The ox and the eater walk. The pit does not walk.','השור והמבעה הולכים. הבור לא הולך.')}
- <div class="box y"><b>למה המשנה אומרת את זה?</b> כדי להסביר למה צריך את כל הארבעה. כל אחד שונה מהאחרים, ולכן אי אפשר ללמוד אחד מהשני. <span class="en">"Hareh"</span> = הטבע, איך שהוא.</div>`},
- {t:'cards',words:[['alive','חי','❤️'],['not','לא','🚫'],['like','כמו','🟰'],['same','אותו דבר','👯'],['different','שונה','🔀'],['walk','ללכת','🚶'],['wind','רוח','🌬️'],['hurt','לפגוע','🤕']]},
- {t:'mc',sec:'מילים',q:'What does <b>alive</b> mean?',o:['חי','מת','גדול'],a:0},
- {t:'mc',sec:'מילים',q:'What does <b>different</b> mean?',o:['אותו דבר','שונה','חזק'],a:1},
- {t:'mc',sec:'מילים',q:'What does <b>wind</b> mean?',o:['גשם','חלון','רוח'],a:2},
- {t:'mc',sec:'מילים',q:'איך אומרים באנגלית <b>ללכת</b>?',o:['walk','talk','wall'],a:0,en:1},
- {t:'read',b:'בוא נבדוק',h:`<div class="kicker">ההבדלים</div><h2>Who is alive? Who walks?</h2>
- <table class="tbl"><tr><th></th><th>alive?</th><th>walks?</th></tr>
- <tr><td class="en">🐂 The ox</td><td class="y1">✓</td><td class="y1">✓</td></tr>
- <tr><td class="en">🐐 The eater</td><td class="y1">✓</td><td class="y1">✓</td></tr>
- <tr><td class="en">🔥 The fire</td><td class="n1">✗</td><td>🌬️ the wind moves it</td></tr>
- <tr><td class="en">🕳️ The pit</td><td class="n1">✗</td><td class="n1">✗</td></tr></table>
- ${line('The ox wants to hurt. The goat wants to eat.','השור רוצה לפגוע. העז רוצה לאכול.')}
- <div class="box y"><b>שור מול מבעה:</b> שניהם חיים ושניהם הולכים, אז מה ההבדל? השור (קרן) נוגח כי הוא רוצה להזיק. העז אוכלת כי טעים לה, יש לה הנאה מהנזק. בגלל זה הם לא אותו דבר.</div>`},
- {t:'mc',sec:'הבנה',q:'<span class="en">Is the fire alive?</span>',o:['Yes, it is.','No, it is not.'],a:1,en:1},
- {t:'mc',sec:'הבנה',q:'<span class="en">Is the ox alive?</span>',o:['Yes, it is.','No, it is not.'],a:0,en:1},
- {t:'mc',sec:'הבנה',q:'<span class="en">Does the pit walk?</span>',o:['Yes, it does.','No, it does not.'],a:1,en:1},
- {t:'mc',sec:'הבנה',q:'<span class="en">What moves the fire?</span>',o:['The ox','The wind','The pit'],a:1,en:1},
- {t:'mc',sec:'הבנה',q:'למה המשנה מונה את כל ארבעת האבות?',o:['כי הם כולם אותו דבר','כי כל אחד שונה, ואי אפשר ללמוד אחד מהשני','כי ארבע זה מספר יפה'],a:1},
- {t:'read',b:'בוא נתרגל',h:`<div class="kicker">דקדוק</div><h2>is not · does not</h2>
- <div class="box">עם <span class="en"><b>is</b></span> (הוא/היא) השלילה היא <span class="en"><b>is not</b></span> או בקיצור <span class="en"><b>isn't</b></span>.</div>
- ${line('The ox is alive. The fire is not alive.','השור חי. האש לא חיה.')}
- <div class="box">עם פעולה (<span class="en">walks, eats</span>) השלילה היא <span class="en"><b>does not</b></span> + הפועל בלי s.</div>
- ${line('The goat walks. The pit does not walk.','העז הולכת. הבור לא הולך.')}
- ${line('The goat eats. The fire does not eat.','העז אוכלת. האש לא אוכלת.')}`},
- {t:'mc',sec:'דקדוק',q:'<span class="en">The fire ___ alive.</span>',o:['is not','does not'],a:0,en:1},
- {t:'mc',sec:'דקדוק',q:'<span class="en">The pit ___ walk.</span>',o:['is not','does not'],a:1,en:1},
- {t:'mc',sec:'דקדוק',q:'<span class="en">The goat ___ the flowers.</span>',o:['eat','eats'],a:1,en:1,ex:'הוא/היא/זה בהווה: מוסיפים s. <span class="en">The goat eats.</span>'},
- {t:'mc',sec:'דקדוק',q:'<span class="en">The pit does not ___.</span>',o:['walks','walk'],a:1,en:1,ex:'אחרי <span class="en">does not</span> הפועל בלי s.'},
- {t:'order',sec:'משפטים',he:'האש לא חיה.',s:'The fire is not alive'},
- {t:'order',sec:'משפטים',he:'הבור לא הולך.',s:'The pit does not walk'},
- {t:'order',sec:'משפטים',he:'השור לא כמו המבעה.',s:'The ox is not like the eater'}
-]},
-{title:'What is the same?',he:'הצד השווה',steps:[
- {t:'read',b:'בוא נלמד מילים',h:`<div class="kicker">שיעור 3 · פרק א, משנה א</div><h2>הַצַּד הַשָּׁוֶה</h2>
- <div class="mish">הַצַּד הַשָּׁוֶה שֶׁבָּהֶן שֶׁדַּרְכָּן לְהַזִּיק וּשְׁמִירָתָן עָלֶיךָ, וּכְשֶׁהִזִּיק חָב הַמַּזִּיק לְשַׁלֵּם תַּשְׁלוּמֵי נֶזֶק בְּמֵיטַב הָאָרֶץ.</div>
- ${line('What is the same in all four?','מה שווה בכל הארבעה?')}
- ${line('They usually damage.','בדרך כלל הם מזיקים.')}
- ${line('You must guard them.','אתה חייב לשמור עליהם.')}
- ${line('If they damage, the owner must pay.','אם הם הזיקו, הבעלים חייב לשלם.')}
- ${line('He pays with the best land.','הוא משלם מהקרקע הכי טובה.')}
- <div class="box y">בשיעור הקודם ראינו שכל אב שונה. עכשיו המשנה אומרת: למרות ההבדלים, יש דברים ששווים בכולם. זה "הצד השווה".</div>`},
- {t:'cards',words:[['guard','לשמור','🛡️'],['must','חייב','❗'],['pay','לשלם','💰'],['owner','בעלים','👤'],['best','הכי טוב','🏆'],['land','קרקע, אדמה','🏞️'],['if','אם','❓'],['usually','בדרך כלל','🔁']]},
- {t:'mc',sec:'מילים',q:'What does <b>guard</b> mean?',o:['לשמור','לשבור','לשחק'],a:0},
- {t:'mc',sec:'מילים',q:'What does <b>pay</b> mean?',o:['לשחק','לשלם','להתפלל'],a:1},
- {t:'mc',sec:'מילים',q:'What does <b>owner</b> mean?',o:['שכן','שופט','בעלים'],a:2},
- {t:'mc',sec:'מילים',q:'What does <b>best</b> mean?',o:['הכי טוב','הכי גדול','הכי רע'],a:0},
- {t:'mc',sec:'מילים',q:'איך אומרים באנגלית <b>חייב</b>?',o:['most','must','much'],a:1,en:1},
- {t:'read',b:'בוא נתרגל',h:`<div class="kicker">דקדוק</div><h2>must + if</h2>
- <div class="box"><span class="en"><b>must</b></span> = חייב. אחריו בא הפועל כמו שהוא, בלי <span class="en">to</span> ובלי s.</div>
- ${line('You must guard your ox.','אתה חייב לשמור על השור שלך.')}
- ${line('He must pay.','הוא חייב לשלם.')}
- <div class="box"><span class="en"><b>If</b></span> = אם. קודם מה קרה, ואז מה התוצאה.</div>
- ${line('If the ox damages, the owner must pay.','אם השור מזיק, הבעלים חייב לשלם.')}
- <div class="box y"><b>"בְּמֵיטַב הארץ":</b> מי שמשלם על נזק לא יכול לתת דברים גרועים. הוא משלם בדבר טוב, כמו הקרקע הטובה ביותר שלו. באנגלית: <span class="en">the best land</span>.</div>`},
- {t:'mc',sec:'דקדוק',q:'<span class="en">You ___ guard your fire.</span>',o:['must','musts','must to'],a:0,en:1},
- {t:'mc',sec:'דקדוק',q:'<span class="en">He must ___.</span>',o:['pays','pay','paying'],a:1,en:1},
- {t:'mc',sec:'דקדוק',q:'<span class="en">___ the goat eats the flowers, the owner must pay.</span>',o:['If','Is','It'],a:0,en:1},
- {t:'read',b:'אני מוכן!',h:`<div class="kicker">בית הדין</div><h2>You are the judge!</h2>
- <p>עכשיו אתה הדיין. קרא כל מקרה באנגלית והחלט מי צריך לשלם.</p>
- ${line('Who must pay?','מי חייב לשלם?')}`},
- {t:'mc',sec:'שופט',q:'<span class="en">Dan has a goat. The goat eats Yossi\'s flowers.</span><br><span class="en">Who must pay?</span>',o:['Dan','Yossi','The goat'],a:0,en:1,ex:'דן הוא הבעלים של העז. <span class="en">The owner must pay.</span>'},
- {t:'mc',sec:'שופט',q:'<span class="en">Avi digs a pit in the street. Rina\'s cow falls into the pit.</span><br><span class="en">Who must pay?</span>',o:['Rina','Avi','Nobody'],a:1,en:1},
- {t:'mc',sec:'שופט',q:'<span class="en">Moshe makes a fire. The wind takes the fire to Eli\'s field.</span><br><span class="en">Who must pay?</span>',o:['The wind','Eli','Moshe'],a:2,en:1,ex:'הרוח לא משלמת. מי שהדליק את האש היה צריך לשמור עליה.'},
- {t:'mc',sec:'שופט',q:'<span class="en">Dan has an ox. What must Dan do?</span>',o:['He must guard his ox.','He must sell his ox.','He must ride his ox.'],a:0,en:1},
- {t:'mc',sec:'שופט',q:'<span class="en">Avi must pay Rina. He pays with...</span>',o:['old broken things','the best land','nothing'],a:1,en:1},
- {t:'order',sec:'משפטים',he:'אתה חייב לשמור על השור שלך.',s:'You must guard your ox'},
- {t:'order',sec:'משפטים',he:'הבעלים חייב לשלם.',s:'The owner must pay'},
- {t:'read',b:'לתוצאות',h:`<div class="kicker">כל המשנה</div><h2>The whole mishna</h2>
- <div class="mish" style="font-size:18px">${MISH}</div>
- ${line('There are four main kinds of damage: the ox, the pit, the eater, and the fire.')}
- ${line('They are not the same. Some are alive, some walk, and some do not.')}
- ${line('But they all usually damage, and you must guard them.')}
- ${line('If they damage, the owner must pay with the best land.')}
- <div class="box y">כל הכבוד! למדת משנה שלמה באנגלית. נסה לקרוא את ארבעת המשפטים בקול, בלי לשמוע קודם.</div>`}
-]}
-];
-
-/* ---------- state ---------- */
-let S={v:'home',L:0,i:0,score:0,ans:{},miss:[]};
-let name=store.get('name','');
-const plain=h=>h.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-const scored=st=>st.t==='mc'||st.t==='order';
-const steps=()=>L[S.L].steps;
-const total=()=>steps().filter(scored).length;
-const foot=(html)=>{if(html==null){$('foot').hidden=true;return}$('foot').hidden=false;$('footin').innerHTML=html};
-const snap=()=>{try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
-
-function home(){
- $('bar').hidden=true;const best=store.get('best',{});
- $('main').innerHTML=`<div class="hero"><h1 class="en">Mishna in English</h1><p>לומדים בבא קמא, פרק א, משנה א, באנגלית</p>${ART}</div>
- <label for="nm"><b>איך קוראים לך?</b></label><input type="text" id="nm" autocomplete="given-name" value="${esc(name)}" placeholder="השם שלך">
- <div class="lessons">${L.map((l,n)=>`<button class="lesson" type="button" data-l="${n}"><span class="n">${n+1}</span><span><b class="en">${esc(l.title)}</b><small>${esc(l.he)}</small></span>${best[n]!=null?`<span class="sc">${best[n]}%</span>`:''}</button>`).join('')}</div>`;
- foot(null);
-}
-function start(n){S={v:'lesson',L:n,i:0,score:0,ans:{},miss:[]};name=($('nm')?.value||name).trim();store.set('name',name);render()}
-
-function render(){
- if(S.v==='home'){home();snap();return}
- const st=steps()[S.i];
- $('bar').hidden=false;$('prog').style.width=(S.i/steps().length*100)+'%';$('pts').textContent=`★ ${S.score}`;
- window.scrollTo(0,0);
- if(!st){done();snap();return}
- const m=$('main');
- if(st.t==='read'){m.innerHTML=st.h;foot(`<button type="button" data-next>${esc(st.b||'המשך')}</button>`)}
- else if(st.t==='cards'){
-  m.innerHTML=`<div class="kicker">מילים חדשות</div><h2>New words</h2><p>לחץ על כרטיס כדי לשמוע את המילה ולראות מה היא אומרת.</p><div class="cards">${st.words.map(([e,h,em],k)=>`<button class="flip" type="button" data-flip="${k}"><span class="e">${em}</span><strong class="en">${esc(e)}</strong><span class="h" hidden>${esc(h)}</span></button>`).join('')}</div>`;
-  foot(`<button type="button" data-next>למדתי, בוא נבדוק</button>`)}
- else if(st.t==='mc'){
-  const a=S.ans[S.i];const ord=st.ord||(st.ord=shuf(st.o.map((_,k)=>k)));
-  const qt=plain(st.q),he=/[\u0590-\u05FF]/.test(qt);
-  m.innerHTML=`<div class="kicker">${esc(st.sec)}</div><div class="q${he?'':' ltr'}">${st.q}</div>${he?'':sayBtn(qt.replace(/_+/g,'blank'))}<div style="height:10px"></div>
-  ${ord.map(k=>{let c='opt'+(st.en?' en':'');if(a!=null){if(k===st.a)c+=' right';else if(k===a)c+=' wrong'}return `<button class="${c}" type="button" data-opt="${k}" ${a!=null?'disabled':''}>${esc(st.o[k])}</button>`}).join('')}
-  <div class="fb ${a==null?'':a===st.a?'ok':'no'}">${a==null?'':a===st.a?'נכון! כל הכבוד ✓':'לא נכון. התשובה הנכונה מסומנת בירוק.'}</div>${a!=null&&st.ex?`<div class="ex">${st.ex}</div>`:''}`;
-  foot(`<button type="button" data-next ${a==null?'disabled':''}>המשך</button>`)}
- else if(st.t==='order'){
-  const w=st.s.split(' ');const pool=st.pool||(st.pool=shuf(w.map((_,k)=>k)));const pick=st.pick||(st.pick=[]);const a=S.ans[S.i];
-  m.innerHTML=`<div class="kicker">${esc(st.sec)}</div><div class="q">בנה את המשפט באנגלית:<br>${esc(st.he)}</div>
-  <div class="ans ${a==null?'':a?'right':'wrong'}" aria-live="polite">${pick.map((k,p)=>`<button class="chip" type="button" data-un="${p}" ${a!=null?'disabled':''}>${esc(w[k])}</button>`).join('')}</div>
-  <div class="pool">${pool.map(k=>`<button class="chip ${pick.includes(k)?'used':''}" type="button" data-pick="${k}" ${a!=null?'disabled':''}>${esc(w[k])}</button>`).join('')}</div>
-  <div class="fb ${a==null?'':a?'ok':'no'}">${a==null?'':a?'נכון! כל הכבוד ✓':'לא בדיוק. המשפט הנכון:'}</div>${a===false?`<div class="en" style="font-size:20px">${esc(st.s)}.</div>`:''}${a!=null?sayBtn(st.s):''}`;
-  foot(a==null?`<button type="button" data-check ${pick.length<w.length?'disabled':''}>בדיקה</button>`:`<button type="button" data-next>המשך</button>`)}
- snap();
-}
-
-function done(){
- const t=total(),pct=Math.round(S.score/t*100),stars=pct>=90?3:pct>=70?2:pct>=40?1:0;
- const best=store.get('best',{});if(best[S.L]==null||pct>best[S.L]){best[S.L]=pct;store.set('best',best)}
- const secs={};steps().forEach((st,k)=>{if(!scored(st))return;const s=secs[st.sec]||(secs[st.sec]={n:0,ok:0});s.n++;if(S.ans[k]===true||S.ans[k]===st.a)s.ok++});
- $('prog').style.width='100%';
- $('main').innerHTML=`<div class="kicker">שיעור ${S.L+1}: ${esc(L[S.L].he)}</div><h2>${name?esc(name)+', ':''}סיימת!</h2>
- <div class="big">${pct}%</div><div class="stars" aria-label="${stars} כוכבים">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
- <p>${S.score} תשובות נכונות מתוך ${t}</p>
- <div class="rows box">${Object.entries(secs).map(([k,s])=>`<div><div class="r"><span>${esc(k)}</span><b>${s.ok}/${s.n}</b></div><div class="b2"><i style="width:${s.ok/s.n*100}%"></i></div></div>`).join('')}</div>
- ${S.miss.length?`<div class="box"><b>כדאי לחזור על:</b><ul class="miss">${S.miss.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'<div class="box y">בלי אף טעות. אלוף! 🏆</div>'}
- <p class="miss">📸 צלם את המסך ושלח לאבא.</p>`;
- foot(`<div class="row2"><button type="button" class="alt" data-again>שוב</button><button type="button" data-home>${S.L<L.length-1?'לשיעור הבא':'לדף הבית'}</button></div>`);
-}
-
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.say){say(b.dataset.say);return}
- if(b.dataset.l!=null){start(+b.dataset.l);return}
- if(b.id==='home'||b.dataset.home!=null){if(b.dataset.home!=null&&S.L<L.length-1){start(S.L+1);return}S.v='home';render();return}
- if(b.dataset.again!=null){L[S.L].steps.forEach(st=>{delete st.ord;delete st.pool;delete st.pick});start(S.L);return}
- if(b.dataset.next!=null){S.i++;render();return}
- const st=steps()[S.i];
- if(b.dataset.flip!=null){b.classList.add('on');b.querySelector('.h').hidden=false;say(st.words[+b.dataset.flip][0]);return}
- if(b.dataset.opt!=null&&S.ans[S.i]==null){const k=+b.dataset.opt;S.ans[S.i]=k;if(k===st.a)S.score++;else S.miss.push(`<bdi>${esc(plain(st.q))}</bdi> ← <b><bdi>${esc(st.o[st.a])}</bdi></b>`);if(st.en)say(st.o[st.a]);render();return}
- if(b.dataset.pick!=null){st.pick.push(+b.dataset.pick);say(st.s.split(' ')[+b.dataset.pick]);render();return}
- if(b.dataset.un!=null){st.pick.splice(+b.dataset.un,1);render();return}
- if(b.dataset.check!=null){const w=st.s.split(' ');const ok=st.pick.map(k=>w[k]).join(' ')===st.s;S.ans[S.i]=ok;if(ok)S.score++;else S.miss.push(`<bdi>${esc(st.he)}</bdi> ← <b><bdi>${esc(st.s)}</bdi></b>`);say(st.s);render();return}
-});
-document.addEventListener('input',e=>{if(e.target.id==='nm'){name=e.target.value.trim();store.set('name',name)}});
-
-const boot=d=>{if(d&&d.v){S=d}render()};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-}
-</script>
+</svg>`;</script>
+<script src="content.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
