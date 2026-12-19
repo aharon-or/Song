@@ -110,7 +110,10 @@ const store={get(k,d){try{const v=localStorage.getItem('mishna-'+k);return v==nu
 let voice=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/female|samantha|google/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const key=t=>{let h=5381;for(const c of t.trim())h=(h*33+c.codePointAt(0))>>>0;return h.toString(16)};
+const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const player=new Audio();
+const say=t=>{try{player.pause();player.onerror=()=>tts(t);player.src='audio/'+key(t)+'.mp3';const p=player.play();if(p&&p.catch)p.catch(()=>tts(t))}catch(e){tts(t)}};
 const sayBtn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="שמע">🔊</button>`;
 const line=(en,he)=>`<div class="line">${sayBtn(en)}<div class="txt"><span class="en">${esc(en)}</span>${he?`<span class="he">${esc(he)}</span>`:''}</div></div>`;
 
