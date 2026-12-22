@@ -55,10 +55,14 @@ function warmup(n){
  const t=today(),pool=wordsUpTo(n);
  let cand=wordsUpTo(n-1).filter(w=>P.words[w.en]);
  let due=cand.filter(w=>P.words[w.en].due<=t).sort((a,b)=>P.words[a.en].box-P.words[b.en].box);
- if(due.length<6){const rest=cand.filter(w=>!due.includes(w)).sort((a,b)=>(P.words[b.en].bad-P.words[b.en].ok)-(P.words[a.en].bad-P.words[a.en].ok));due=due.concat(rest)}
- due=due.slice(0,6);let sp=0;
+ if(due.length<8){const rest=cand.filter(w=>!due.includes(w)).sort((a,b)=>(P.words[b.en].bad-P.words[b.en].ok)-(P.words[a.en].bad-P.words[a.en].ok));due=due.concat(rest)}
+ due=due.slice(0,8);let sp=0;
  return due.map((w,i)=>{if(!sp&&canSpell(w)&&i%3===2){sp=1;return{k:'spell',en:w.en,he:w.he,e:w.e}}return vocabItem(w,['he2en','listen','en2he'][i%3],pool)});
 }
+function gscore(k){const p=P.days[k];if(!p)return null;return p.gramR!=null?p.gramR:p.gram!=null?p.gram:p.pct}
+function weakGrammar(n){const prev=DAYS.filter(d=>d.n<n&&!d.challenge&&P.days[d.n]);if(!prev.length)return null;
+ const sc=prev.map(d=>[d.n,gscore(d.n)]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+ return sc[0][1]<85?sc[0][0]:prev[Math.floor(Math.random()*prev.length)].n}
 const norm=(it,sec,test)=>it.k==='order'?{...it,sec,test}:{k:'mc',...it,sec,test};
 function build(n){
  const d=DAYS[n-1],items=[];const add=(sec,arr)=>arr.forEach(x=>items.push({...x,sec}));
@@ -67,15 +71,19 @@ function build(n){
   const wu=warmup(n);
   add('הכנה',[{k:'intro',n}]);
   if(wu.length)add('חימום',[{k:'title',t:'חימום: חזרה על מילים',s:'מילים מהימים הקודמים. מה שקשה לך יחזור יותר.'},...wu]);
+  const gk=weakGrammar(n);
+  if(gk){const g=DAYS[gk-1].grammar,low=gscore(gk)<70;add('חזרה על דקדוק',[{k:'grammar',n:gk,review:1}]);
+   const ex=shuf(GRAMMAR_REVIEW[gk]||[]).concat(shuf(g.ex)).slice(0,low?8:5);shuf(ex).forEach(x=>items.push({...norm(x,'חזרה על דקדוק'),gk}))}
   add('משנה',[{k:'read',n},{k:'info',html:d.note,t:'מה המשנה אומרת?'}]);
   add('מילים',[{k:'cards',words:d.words.map(x=>x[0])},{k:'match',words:d.words.map(x=>x[0])}]);
   add('מילים',shuf(d.words.map(x=>vocabItem(W[x[0]],'listen',pool))));
   add('מילים',pick(d.words.map(x=>W[x[0]]).filter(canSpell),2).map(w=>({k:'spell',en:w.en,he:w.he,e:w.e})));
   add('הבנה',[{k:'title',t:'בוא נבדוק שהבנת',s:'קרא כל שאלה באנגלית. לחץ על 🔊 כדי לשמוע.'}]);
   d.practice.forEach(x=>items.push(norm(x,'הבנה')));
+  const lo=pick(lineOrders(d),2);if(lo.length){add('משנה',[{k:'title',t:'בנה את שורות המשנה',s:'בנה מהמילים את השורות שקראת היום. אחר כך לחץ 🔊 ותקרא בקול.'}]);lo.forEach(x=>items.push(norm(x,'משנה')))}
   add('דקדוק',[{k:'grammar',n}]);
   d.grammar.ex.forEach(x=>items.push(norm(x,'דקדוק')));
-  add('משחק',[{k:'speed',secs:60,n}]);
+  add('משחק',[{k:'speed',secs:90,n}]);
  }else{
   const ds=d.days.map(k=>DAYS[k-1]);const ww=ds.flatMap(x=>x.words.map(y=>W[y[0]]));const pool=wordsUpTo(n);
   add('הכנה',[{k:'intro',n}]);
@@ -90,7 +98,7 @@ function build(n){
    ...pick(ds.flatMap(x=>x.grammar.ex),4).map(x=>norm(x,'מבחן',1)),
    ...pick(ds.flatMap(x=>x.practice.filter(p=>!p.k)),4).map(x=>norm(x,'מבחן',1))];
   shuf(test).forEach(x=>items.push({...x,sec:'מבחן',test:1}));
-  add('משחק',[{k:'speed',secs:90,n}]);
+  add('משחק',[{k:'speed',secs:120,n}]);
  }
  add('סיום',[{k:'done'}]);
  return items;
@@ -126,9 +134,9 @@ function render(){
  const m=$('main');const d=DAYS[S.n-1];
  if(it.k==='intro'){
   m.innerHTML=d.challenge?`<div class="kicker">יום ${d.n} · יום אתגר</div><h2>${esc(d.he)}</h2><p>היום אין חומר חדש. חצי שעה של חזרה, משחקים ומבחן קצר על כל מה שלמדת השבוע.</p>
-  <ol class="plan"><li>זוגות: כל המילים של השבוע</li><li>קריאת המשנה המלאה באנגלית</li><li>סידור שורות המשנה</li><li>איות המילים הקשות</li><li>מבחן שבועי</li><li>משחק מהירות 90 שניות</li></ol>`
+  <ol class="plan"><li>זוגות: כל המילים של השבוע</li><li>קריאת המשנה המלאה באנגלית</li><li>סידור שורות המשנה</li><li>איות המילים הקשות</li><li>מבחן שבועי</li><li>משחק מהירות 120 שניות</li></ol>`
   :`<div class="kicker">יום ${d.n} · משנה ${d.m}</div><h2 class="en">${esc(d.title)}</h2><p class="he-sub">${esc(d.he)}</p>
-  <ol class="plan"><li>חימום: חזרה על מילים</li><li>המשנה באנגלית</li><li>${d.words.length} מילים חדשות</li><li>שאלות הבנה</li><li>דקדוק: <span class="en">${esc(d.grammar.title)}</span></li><li>משחק מהירות</li></ol>
+  <ol class="plan"><li>חימום: חזרה על מילים</li>${S.items.find(x=>x.review)?`<li>חזרה על דקדוק: <span class="en">${esc(DAYS[S.items.find(x=>x.review).n-1].grammar.title)}</span></li>`:''}<li>המשנה באנגלית, ובניית שורות</li><li>${d.words.length} מילים חדשות</li><li>שאלות הבנה</li><li>דקדוק: <span class="en">${esc(d.grammar.title)}</span></li><li>משחק מהירות</li></ol>
   <div class="box y">כל תשובה נכונה בניסיון הראשון = 10 נקודות. טעות? תקבל רמז, תנסה שוב, והשאלה תחזור אליך בהמשך.</div>`;
   foot(nextBtn(1,'יאללה, מתחילים'));
  }else if(it.k==='title'){m.innerHTML=`<div class="kicker">${esc(it.sec)}</div><h2>${esc(it.t)}</h2><p>${esc(it.s||'')}</p>`;foot(nextBtn(1))}
@@ -176,9 +184,9 @@ function render(){
   <div class="fb ${done?'ok':st.bad?'no':''}">${done?(st.bad?'עכשיו נכון ✓':'מושלם! +10 ✓'):st.bad?'💡 לחץ 🔊 והקשב לצלילים. '+(st.bad>=3?'האות הבאה מאירה.':''):''}</div>`;
   foot(nextBtn(done));
  }else if(it.k==='grammar'){
-  const g=d.grammar;
-  m.innerHTML=`<div class="kicker">${esc(it.sec)}</div><h2 class="en">${esc(g.title)}</h2><div class="box">${g.html}</div>${g.lines.map(([en,he],k)=>`<div class="line">${sayBtn(en)}<div class="txt"><span class="en">${esc(en)}</span><span class="he">${esc(he)}</span></div></div>`).join('')}`;
-  foot(nextBtn(1,'הבנתי, בוא נתרגל'));
+  const g=DAYS[(it.n||S.n)-1].grammar;
+  m.innerHTML=`<div class="kicker">${esc(it.sec)}</div>${it.review?`<p class="he-sub">תזכורת מיום ${it.n}. בוא נוודא שזה יושב טוב:</p>`:''}<h2 class="en">${esc(g.title)}</h2><div class="box">${g.html}</div>${g.lines.map(([en,he],k)=>`<div class="line">${sayBtn(en)}<div class="txt"><span class="en">${esc(en)}</span><span class="he">${esc(he)}</span></div></div>`).join('')}`;
+  foot(nextBtn(1,it.review?'נזכרתי, בוא נתרגל':'הבנתי, בוא נתרגל'));
  }else if(it.k==='speed'){
   const sp=S.speed||(S.speed={left:it.secs,score:0,on:false,q:null,wrong:[]});
   if(!sp.on&&sp.left===it.secs){m.innerHTML=`<div class="kicker">${esc(it.sec)}</div><h2>משחק מהירות ⚡</h2><p>יש לך ${it.secs} שניות. תראה מילה בעברית ותבחר את המילה באנגלית. כל תשובה נכונה = 5 נקודות. טעות? צריך לתקן לפני שממשיכים.</p><div class="box y">השיא שלך: ${P.best||0}</div>`;foot(`<button type="button" data-go>התחל!</button>`);return}
@@ -204,6 +212,9 @@ function done(){
   P.days[S.n]={date:prev?prev.date:t,last:t,pct:prev?prev.pct:pct,lastPct:pct,stars:Math.max(stars,prev?prev.stars:0),pts:(prev?prev.pts:0)+S.pts,secs:(prev?prev.secs:0)+S.secs,runs:(prev?prev.runs:0)+1,test:prev&&prev.test!=null?prev.test:testPct,miss:S.miss.slice(0,12),speed:sp.score};
   if(P.streak.last!==t){P.streak.n=P.streak.last===addDays(t,-1)?P.streak.n+1:1;P.streak.last=t}
   P.pts+=S.pts;P.log.push({date:t,day:S.n,pct,secs:S.secs,test:testPct,speed:sp.score});if(P.log.length>200)P.log=P.log.slice(-200);
+  const gp=k=>{const f=S.first[k];return f&&f.n?Math.round(f.ok/f.n*100):null};
+  if(gp('דקדוק')!=null)P.days[S.n].gram=gp('דקדוק');
+  const gi=S.items.find(x=>x.gk);if(gi&&gp('חזרה על דקדוק')!=null&&P.days[gi.gk])P.days[gi.gk].gramR=gp('חזרה על דקדוק');
   S.res={pct,stars,testPct};save();
  }
  const r=S.res,d=DAYS[S.n-1];$('prog').style.width='100%';

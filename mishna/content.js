@@ -175,4 +175,34 @@ var DAYS = [
   ex:[{q:'A pit ___ walks.',o:['never','always','sometimes'],en:1,h:'בור אף פעם לא זז.'},{q:'The snake is ___ muad.',o:['always','never'],en:1},{q:'A calm cow ___ kicks.',o:['sometimes','always'],en:1,h:'רגועה, אבל לפעמים...'},{q:'"אף פעם" באנגלית:',o:['never','ever','every'],en:1}]}},
 {n:14,challenge:1,days:[8,9,10,11,12,13],title:'Challenge day 2',he:'יום אתגר: שבוע 2'}
 ];
-if (typeof module !== 'undefined') module.exports = {DAYS, MISHNA, FOUR};
+/* Extra grammar practice for the daily grammar review, keyed by the day that taught it.
+   The app picks the weakest earlier grammar topic each day and mixes these with that day's exercises. */
+var GRAMMAR_REVIEW = {
+ 1:[{q:'I have ___ idea.',o:['an','a'],en:1,h:'idea מתחילה ב-i.'},{q:'There is ___ cow in the yard.',o:['a','an'],en:1},{q:'She eats ___ orange.',o:['an','a'],en:1,h:'orange מתחילה ב-o.'},{q:'He has ___ dog.',o:['a','an'],en:1}],
+ 2:[{q:'The pit ___ alive.',o:['is not','are not','not'],en:1,h:'pit = אחד. is not.'},{q:'The fire and the pit ___ alive.',o:['are not','is not','not are'],en:1,h:'שניים = רבים. are not.'},{q:'The goat ___ hungry.',o:['is','are','am'],en:1},{k:'order',he:'הבור לא חי.',s:'The pit is not alive'}],
+ 3:[
+  {q:'The cow ___ grass.',o:['eats','eat','eating'],en:1,h:'הוא, היא, זה בהווה: מוסיפים s. The cow eats.'},
+  {q:'The ox ___ in the street.',o:['walks','walk','walking'],en:1,h:'ox = הוא. מוסיפים s: walks.'},
+  {q:'The cows ___ grass.',o:['eat','eats'],en:1,h:'cows = רבים. ברבים אין s: The cows eat.'},
+  {q:'I ___ the mishna.',o:['read','reads'],en:1,h:'עם I אין s.'},
+  {q:'The fire does not ___.',o:['walk','walks','walking'],en:1,h:'אחרי does not הפועל בלי s.'},
+  {q:'The pit ___ move.',o:['does not','do not','is not'],en:1,h:'pit = זה, אחד. does not + פועל.'},
+  {q:'The goat ___ eat stones.',o:['does not','is not','not'],en:1,h:'עם פועל (eat) משתמשים ב-does not.'},
+  {q:'Which one is right?',o:['The dog does not bite.','The dog does not bites.','The dog not bite.'],en:1,h:'does not + פועל בלי s.'},
+  {q:'Which one is right?',o:['The wind moves the fire.','The wind move the fire.','The wind moving the fire.'],en:1,h:'wind = זה. מוסיפים s.'},
+  {k:'order',he:'העז אוכלת את הפרחים.',s:'The goat eats the flowers'},
+  {k:'order',he:'האש לא הולכת.',s:'The fire does not walk'},
+  {k:'order',he:'השור הולך ברחוב.',s:'The ox walks in the street'}],
+ 4:[{q:'She must ___ her goat.',o:['guard','guards','to guard'],en:1,h:'אחרי must הפועל כמו שהוא.'},{q:'We ___ pay.',o:['must','musts'],en:1},{k:'order',he:'אתה חייב לשמור על האש.',s:'You must guard the fire'}],
+ 5:[{q:'Dan and his ox: it is ___ ox.',o:['his','her'],en:1},{q:'Rina has a cow. It is ___ cow.',o:['her','his'],en:1},{k:'order',he:'זה השור שלי.',s:'This is my ox'}],
+ 6:[{q:'The cow walks ___ the yard.',o:['into','on'],en:1,h:'נכנסת פנימה.'},{q:'The book is ___ the table.',o:['on','into'],en:1,h:'table = שולחן. על השולחן.'},{q:'The goat is ___ the field.',o:['in','into'],en:1}],
+ 8:[{q:'Yesterday I ___ to the court.',o:['went','go','goed'],en:1},{q:'Yesterday the witness ___ the ox.',o:['saw','see','seed'],en:1},{k:'order',he:'העד ראה את השור.',s:'The witness saw the ox'}],
+ 9:[{q:'one foot, two ___',o:['feet','foots','feets'],en:1},{q:'one woman, three ___',o:['women','womans'],en:1},{q:'one man, two ___',o:['men','mans'],en:1}],
+ 10:[{q:'2 = ?',o:['two','too','to'],en:1},{q:'The ox pushed two ___.',o:['times','time'],en:1},{q:'4 + 4 = ?',o:['eight','nine','seven'],en:1}],
+ 11:[{q:'A snake ___ bite.',o:['can','cans'],en:1},{q:'A fire ___ walk.',o:['cannot','can'],en:1},{k:'order',he:'פרה יכולה לבעוט.',s:'A cow can kick'}],
+ 12:[{q:'Look! The goat is ___.',o:['eating','eat','eats'],en:1},{q:'The dogs ___ running.',o:['are','is'],en:1},{k:'order',he:'הפרה הולכת עכשיו.',s:'The cow is walking now'}],
+ 13:[{q:'A pit ___ moves.',o:['never','always'],en:1},{q:'The snake is ___ muad.',o:['always','never'],en:1},{q:'"לפעמים" באנגלית:',o:['sometimes','always','never'],en:1}]
+};
+/* Mishna lines short enough to build word by word (no commas), per day. */
+function lineOrders(d){return (d.lines||[]).filter(l=>!/[,:]/.test(l[0])&&l[0].split(' ').length<=9).map(l=>({k:'order',he:l[1].replace(/[.]$/,''),s:l[0].replace(/[.!?]$/,''),mline:1}))}
+if (typeof module !== 'undefined') module.exports = {DAYS, MISHNA, FOUR, GRAMMAR_REVIEW, lineOrders};
