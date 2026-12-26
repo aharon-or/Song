@@ -34,10 +34,36 @@ const blank=()=>({v:2,name:'',pts:0,days:{},words:{},streak:{n:0,last:''},log:[]
 let P=blank();
 try{const j=JSON.parse(localStorage.getItem('mishna-p2')||'null');if(j&&j.v===2)P=j}catch(e){}
 let db=null,dbReady=false,writing=false,dirty=false,cloud='local';
-function save(){P.updated=Date.now();try{localStorage.setItem('mishna-p2',JSON.stringify(P))}catch(e){}push()}
-async function push(){if(!db||!dbReady)return;if(writing){dirty=true;return}writing=true;dirty=false;try{await db.doc('progress/main').set(JSON.parse(JSON.stringify(P)));cloud='cloud'}catch(e){cloud='local'}writing=false;if(dirty)push();showCloud()}
-function showCloud(){const c=$('cloud');if(c)c.textContent=cloud==='cloud'?'☁️ ההתקדמות נשמרת בענן (טלפון ומחשב)':'💾 ההתקדמות נשמרת במכשיר הזה'}
-try{const u=window.claude&&window.claude.use;if(u)u('db').then(d=>{if(!d)return;db=d;const t=setTimeout(()=>{},10000);d.doc('progress/main').get().then(snap=>{clearTimeout(t);dbReady=true;cloud='cloud';if(snap.exists){const r=snap.data();if((r.updated||0)>(P.updated||0)&&r.v===2){P=JSON.parse(JSON.stringify(r));try{localStorage.setItem('mishna-p2',JSON.stringify(P))}catch(e){}if(V==='home'||V==='parent')render()}else if((P.updated||0)>(r.updated||0))push()}else if(P.updated)push();showCloud()}).catch(()=>{clearTimeout(t)})}).catch(()=>{})}catch(e){}
+function saveLocal(){try{localStorage.setItem('mishna-p2',JSON.stringify(P))}catch(e){}}
+function save(){P.updated=Date.now();saveLocal();push()}
+let retryT=null;
+async function push(){if(!db||!dbReady)return;if(writing){dirty=true;return}writing=true;dirty=false;
+ try{await db.doc('progress/main').set(JSON.parse(JSON.stringify(P)));cloud='cloud'}
+ catch(e){cloud='local';if(!retryT)retryT=setTimeout(()=>{retryT=null;push()},15000)}
+ writing=false;if(dirty)push();showCloud()}
+function showCloud(){const c=$('cloud');if(c)c.textContent=cloud==='cloud'?'☁️ ההתקדמות נשמרת בענן (טלפון ומחשב)':'💾 ההתקדמות נשמרת במכשיר הזה (מחכה לחיבור לענן)'}
+/* Merge two copies of the progress, so that no device can wipe days that only the other one has. */
+function merge(a,b){
+ const M=JSON.parse(JSON.stringify((a.updated||0)>=(b.updated||0)?a:b)),o=M===a?b:a;
+ const A=JSON.parse(JSON.stringify(a)),B=JSON.parse(JSON.stringify(b));
+ M.days={};new Set([...Object.keys(A.days||{}),...Object.keys(B.days||{})]).forEach(k=>{const x=A.days&&A.days[k],y=B.days&&B.days[k];
+  M.days[k]=!x?y:!y?x:((x.runs||0)!==(y.runs||0)?((x.runs||0)>(y.runs||0)?x:y):((x.last||'')>=(y.last||'')?x:y))});
+ M.words={};new Set([...Object.keys(A.words||{}),...Object.keys(B.words||{})]).forEach(k=>{const x=A.words&&A.words[k],y=B.words&&B.words[k];
+  M.words[k]=!x?y:!y?x:((x.ok+x.bad)>=(y.ok+y.bad)?x:y)});
+ const seen=new Set();M.log=[...(A.log||[]),...(B.log||[])].filter(l=>{const k=[l.date,l.day,l.secs,l.pct].join('|');if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0).slice(-200);
+ const dp=Object.values(M.days).reduce((t,d)=>t+(d.pts||0),0);
+ M.pts=Math.max(A.pts||0,B.pts||0,dp);M.best=Math.max(A.best||0,B.best||0);M.unlock=Math.max(A.unlock||0,B.unlock||0);
+ const sa=A.streak||{n:0,last:''},sb=B.streak||{n:0,last:''};M.streak=sa.last!==sb.last?(sa.last>sb.last?sa:sb):(sa.n>=sb.n?sa:sb);
+ M.name=A.name||B.name||'';M.updated=Math.max(A.updated||0,B.updated||0);M.v=2;return M}
+function connect(d){let answered=false;
+ d.doc('progress/main').get().then(snap=>{answered=true;dbReady=true;cloud='cloud';
+  if(snap.exists){const r=snap.data();if(r&&r.v===2){const M=merge(P,r);const same=JSON.stringify(M)===JSON.stringify(merge(r,r));P=M;saveLocal();if(!same)push();if(V==='home'||V==='parent')render()}}
+  else if(P.updated)push();
+  showCloud()}).catch(()=>{answered=true;setTimeout(()=>connect(d),15000)});
+ setTimeout(()=>{if(!answered&&!dbReady)connect(d)},15000)}
+try{const u=window.claude&&window.claude.use;if(u)u('db').then(d=>{if(!d)return;db=d;connect(d)}).catch(()=>{})}catch(e){}
+addEventListener('online',()=>{if(dbReady)push();else if(db)connect(db)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){saveLocal();if(dirty||cloud!=='cloud')push()}});
 
 function wstat(en){return P.words[en]||(P.words[en]={box:0,due:addDays(today(),1),ok:0,bad:0})}
 function wres(en,ok){if(!W[en])return;const s=wstat(en);if(ok){s.ok++;s.box=Math.min(5,s.box+1)}else{s.bad++;s.box=0}s.due=addDays(today(),INT[s.box])}
@@ -200,9 +226,9 @@ function render(){
  snap();
 }
 let timer=null;
-function speedTick(){const sp=S.speed;if(!sp||!sp.on)return;sp.left--;const t=$('tleft');if(t)t.textContent=sp.left;if(sp.left<=0){sp.on=false;clearInterval(timer);if(sp.score>(P.best||0)){P.best=sp.score}render()}}
+function speedTick(){const sp=S.speed;if(!sp||!sp.on)return;sp.left--;const t=$('tleft');if(t)t.textContent=sp.left;if(sp.left<=0){sp.on=false;clearInterval(timer);if(sp.score>(P.best||0)){P.best=sp.score}record();render()}}
 
-function done(){
+function record(){
  if(!S.done){
   S.done=true;const d=DAYS[S.n-1];const sp=S.speed||{score:0};S.pts+=sp.score*5;
   let n=0,ok=0;Object.values(S.first).forEach(s=>{n+=s.n;ok+=s.ok});const pct=n?Math.round(ok/n*100):100;
@@ -217,6 +243,9 @@ function done(){
   const gi=S.items.find(x=>x.gk);if(gi&&gp('חזרה על דקדוק')!=null&&P.days[gi.gk])P.days[gi.gk].gramR=gp('חזרה על דקדוק');
   S.res={pct,stars,testPct};save();
  }
+}
+function done(){
+ record();
  const r=S.res,d=DAYS[S.n-1];$('prog').style.width='100%';
  $('main').innerHTML=`<div class="kicker">יום ${S.n}: ${esc(d.he)}</div><h2>${P.name?esc(P.name)+', ':''}סיימת את היום! 🎉</h2>
  <div class="stars" aria-label="${r.stars} כוכבים">${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}</div>
@@ -283,7 +312,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.reset!=null){if(!parentArm){parentArm=1;parent();return}parentArm=0;const nm=P.name;P=blank();P.name=nm;save();home();return}
  if(V!=='day')return;
  const it=cur();
- if(b.dataset.next!=null){S.i++;S.heard=[];render();return}
+ if(b.dataset.next!=null){S.i++;S.heard=[];saveLocal();render();return}
  if(b.dataset.flip){const f=it.flipped;if(!f.includes(b.dataset.flip)){f.push(b.dataset.flip);wstat(b.dataset.flip)}say(b.dataset.flip);render();return}
  if(b.dataset.ml){it.state.sel=b.dataset.ml;say(b.dataset.ml);render();return}
  if(b.dataset.mr){const st=it.state;if(!st.sel){b.classList.add('shake');return}
