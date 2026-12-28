@@ -14,6 +14,8 @@ const INT=[1,1,2,4,7,14];
 
 /* ---------- words ---------- */
 const W={};DAYS.forEach(d=>(d.words||[]).forEach(([en,he,e])=>{W[en]={en,he,e,day:d.n}}));
+const dayOf=n=>n===100?SPECIAL:DAYS[n-1];
+const maxDone=()=>Math.max(1,...Object.keys(P.days).map(Number));
 const wordsUpTo=n=>Object.values(W).filter(w=>w.day<=n);
 
 /* ---------- audio ---------- */
@@ -54,6 +56,7 @@ function merge(a,b){
  const dp=Object.values(M.days).reduce((t,d)=>t+(d.pts||0),0);
  M.pts=Math.max(A.pts||0,B.pts||0,dp);M.best=Math.max(A.best||0,B.best||0);M.unlock=Math.max(A.unlock||0,B.unlock||0);
  const sa=A.streak||{n:0,last:''},sb=B.streak||{n:0,last:''};M.streak=sa.last!==sb.last?(sa.last>sb.last?sa:sb):(sa.n>=sb.n?sa:sb);
+ M.extra={...(A.extra||{}),...(B.extra||{})};Object.keys(M.extra).forEach(k=>{const x=(A.extra||{})[k],y=(B.extra||{})[k];if(x&&y)M.extra[k]=(x.runs||0)>=(y.runs||0)?x:y});
  M.name=A.name||B.name||'';M.updated=Math.max(A.updated||0,B.updated||0);M.v=2;return M}
 function connect(d){let answered=false;
  d.doc('progress/main').get().then(snap=>{answered=true;dbReady=true;cloud='cloud';
@@ -90,7 +93,20 @@ function weakGrammar(n){const prev=DAYS.filter(d=>d.n<n&&!d.challenge&&P.days[d.
  const sc=prev.map(d=>[d.n,gscore(d.n)]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
  return sc[0][1]<85?sc[0][0]:prev[Math.floor(Math.random()*prev.length)].n}
 const norm=(it,sec,test)=>it.k==='order'?{...it,sec,test}:{k:'mc',...it,sec,test};
+function buildSpecial(){
+ const items=[];const add=(sec,arr)=>arr.forEach(x=>items.push({...x,sec}));const md=maxDone();const pool=wordsUpTo(md);
+ const weak=wordsUpTo(md).filter(w=>P.words[w.en]).map(w=>[w,P.words[w.en]]).filter(([,st])=>st.box<=1||st.bad>=3).sort((a,b)=>(b[1].bad-b[1].ok/2)-(a[1].bad-a[1].ok/2)).slice(0,10).map(x=>x[0]);
+ add('הכנה',[{k:'intro',n:100}]);
+ if(weak.length){add('מילים',[{k:'title',t:'חלק 1: המילים שקשה לך',s:'אלה המילים שהכי הרבה טעית בהן. נלמד אותן שוב, לאט.'},{k:'cards',words:weak.map(w=>w.en)}]);
+  for(let i=0;i<weak.length;i+=5)add('מילים',[{k:'match',words:weak.slice(i,i+5).map(w=>w.en)}]);
+  add('מילים',shuf(weak.map((w,i)=>vocabItem(w,i%2?'en2he':'listen',pool))));
+  add('מילים',weak.filter(canSpell).slice(0,3).map(w=>({k:'spell',en:w.en,he:w.he,e:w.e})))}
+ add('דקדוק',[{k:'title',t:'חלק 2: שלושה כללי דקדוק',s:'קרא כל כלל בעיון לפני התרגול. בתרגול הראשון של כל כלל שואלים על הכלל עצמו.'}]);
+ SPECIAL.topics.forEach(k=>{add('דקדוק',[{k:'grammar',n:k,review:1}]);const ex=SPECIAL.ex[k];ex.filter(x=>x.first).concat(shuf(ex.filter(x=>!x.first))).forEach(x=>items.push(norm(x,'דקדוק')))});
+ const lo=pick([4,5,6].flatMap(k=>lineOrders(DAYS[k-1])),3);if(lo.length){add('משנה',[{k:'title',t:'חלק 3: שורות מהמשנה',s:'בנה את השורות מהמילים.'}]);lo.forEach(x=>items.push(norm(x,'משנה')))}
+ add('משחק',[{k:'speed',secs:90,n:100}]);add('סיום',[{k:'done'}]);return items}
 function build(n){
+ if(n===100)return buildSpecial();
  const d=DAYS[n-1],items=[];const add=(sec,arr)=>arr.forEach(x=>items.push({...x,sec}));
  if(!d.challenge){
   const pool=wordsUpTo(n);
@@ -157,9 +173,11 @@ function render(){
  if(V==='parent')return parent();
  const it=cur();$('bar').hidden=false;
  $('prog').style.width=(S.i/S.items.length*100)+'%';$('pts').textContent=`★ ${S.pts}`;$('sec').textContent=it.sec;
- const m=$('main');const d=DAYS[S.n-1];
+ const m=$('main');const d=dayOf(S.n);
  if(it.k==='intro'){
-  m.innerHTML=d.challenge?`<div class="kicker">יום ${d.n} · יום אתגר</div><h2>${esc(d.he)}</h2><p>היום אין חומר חדש. חצי שעה של חזרה, משחקים ומבחן קצר על כל מה שלמדת השבוע.</p>
+  m.innerHTML=d.special?`<div class="kicker">שיעור מיוחד</div><h2>שיעור השלמה ⭐</h2><p>בלי חומר חדש. רבע שעה על הדברים שהכי קשים לך מהשבוע הראשון, כדי שיישבו טוב לפני שבוע 2.</p>
+  <ol class="plan"><li>המילים שהכי הרבה טעית בהן</li><li>שלושה כללים: <span class="en">must</span>, <span class="en">my / his / her</span>, <span class="en">in / on / into</span></li><li>בניית שורות מהמשנה</li><li>משחק מהירות 90 שניות</li></ol>
+  <div class="box y">טעות? תקבל רמז ותנסה שוב. תקרא את הרמז, הוא מסביר את הכלל.</div>`:d.challenge?`<div class="kicker">יום ${d.n} · יום אתגר</div><h2>${esc(d.he)}</h2><p>היום אין חומר חדש. חצי שעה של חזרה, משחקים ומבחן קצר על כל מה שלמדת השבוע.</p>
   <ol class="plan"><li>זוגות: כל המילים של השבוע</li><li>קריאת המשנה המלאה באנגלית</li><li>סידור שורות המשנה</li><li>איות המילים הקשות</li><li>מבחן שבועי</li><li>משחק מהירות 120 שניות</li></ol>`
   :`<div class="kicker">יום ${d.n} · משנה ${d.m}</div><h2 class="en">${esc(d.title)}</h2><p class="he-sub">${esc(d.he)}</p>
   <ol class="plan"><li>חימום: חזרה על מילים</li>${S.items.find(x=>x.review)?`<li>חזרה על דקדוק: <span class="en">${esc(DAYS[S.items.find(x=>x.review).n-1].grammar.title)}</span></li>`:''}<li>המשנה באנגלית, ובניית שורות</li><li>${d.words.length} מילים חדשות</li><li>שאלות הבנה</li><li>דקדוק: <span class="en">${esc(d.grammar.title)}</span></li><li>משחק מהירות</li></ol>
@@ -217,7 +235,7 @@ function render(){
   const sp=S.speed||(S.speed={left:it.secs,score:0,on:false,q:null,wrong:[]});
   if(!sp.on&&sp.left===it.secs){m.innerHTML=`<div class="kicker">${esc(it.sec)}</div><h2>משחק מהירות ⚡</h2><p>יש לך ${it.secs} שניות. תראה מילה בעברית ותבחר את המילה באנגלית. כל תשובה נכונה = 5 נקודות. טעות? צריך לתקן לפני שממשיכים.</p><div class="box y">השיא שלך: ${P.best||0}</div>`;foot(`<button type="button" data-go>התחל!</button>`);return}
   if(sp.left<=0){m.innerHTML=`<div class="kicker">${esc(it.sec)}</div><h2>הזמן נגמר!</h2><div class="big">${sp.score}</div><p>מילים נכונות. ${sp.score>(P.best||0)?'🏆 שיא חדש!':''}</p>`;foot(nextBtn(1,'לסיכום'));return}
-  if(!sp.q){const pool=wordsUpTo(S.n);const w=pool[Math.floor(Math.random()*pool.length)];sp.q={en:w.en,o:shuf([w.en,...pick(pool.filter(x=>x.en!==w.en),3).map(x=>x.en)])};sp.wrong=[]}
+  if(!sp.q){const pool=wordsUpTo(S.n===100?maxDone():S.n);const w=pool[Math.floor(Math.random()*pool.length)];sp.q={en:w.en,o:shuf([w.en,...pick(pool.filter(x=>x.en!==w.en),3).map(x=>x.en)])};sp.wrong=[]}
   const w=W[sp.q.en];
   m.innerHTML=`<div class="speedtop"><span>⏱ <b id="tleft">${sp.left}</b></span><span>✓ ${sp.score}</span></div><div class="q center"><span class="bigw">${w.e} ${esc(w.he)}</span></div>
   <div class="grid2">${sp.q.o.map(e=>`<button class="opt en ${sp.wrong.includes(e)?'wrong':''}" type="button" data-sp="${esc(e)}" ${sp.wrong.includes(e)?'disabled':''}>${esc(e)}</button>`).join('')}</div>`;
@@ -230,30 +248,31 @@ function speedTick(){const sp=S.speed;if(!sp||!sp.on)return;sp.left--;const t=$(
 
 function record(){
  if(!S.done){
-  S.done=true;const d=DAYS[S.n-1];const sp=S.speed||{score:0};S.pts+=sp.score*5;
+  S.done=true;const d=dayOf(S.n);const sp=S.speed||{score:0};S.pts+=sp.score*5;
   let n=0,ok=0;Object.values(S.first).forEach(s=>{n+=s.n;ok+=s.ok});const pct=n?Math.round(ok/n*100):100;
   const tst=S.first['מבחן'];const testPct=tst?Math.round(tst.ok/tst.n*100):null;
   const stars=pct>=90?3:pct>=75?2:1;const t=today();
-  const prev=P.days[S.n];
-  P.days[S.n]={date:prev?prev.date:t,last:t,pct:prev?prev.pct:pct,lastPct:pct,stars:Math.max(stars,prev?prev.stars:0),pts:(prev?prev.pts:0)+S.pts,secs:(prev?prev.secs:0)+S.secs,runs:(prev?prev.runs:0)+1,test:prev&&prev.test!=null?prev.test:testPct,miss:S.miss.slice(0,12),speed:sp.score};
+  if(S.n===100){P.extra=P.extra||{};const e=P.extra[t];P.extra[t]={pct:e?e.pct:pct,lastPct:pct,stars:Math.max(stars,e?e.stars:0),pts:(e?e.pts:0)+S.pts,secs:(e?e.secs:0)+S.secs,runs:(e?e.runs:0)+1,miss:S.miss.slice(0,12),speed:sp.score,words:S.items.filter(x=>x.k==='cards').flatMap(x=>x.words)}}
+  else{const prev=P.days[S.n];
+  P.days[S.n]={date:prev?prev.date:t,last:t,pct:prev?prev.pct:pct,lastPct:pct,stars:Math.max(stars,prev?prev.stars:0),pts:(prev?prev.pts:0)+S.pts,secs:(prev?prev.secs:0)+S.secs,runs:(prev?prev.runs:0)+1,test:prev&&prev.test!=null?prev.test:testPct,miss:S.miss.slice(0,12),speed:sp.score};}
   if(P.streak.last!==t){P.streak.n=P.streak.last===addDays(t,-1)?P.streak.n+1:1;P.streak.last=t}
   P.pts+=S.pts;P.log.push({date:t,day:S.n,pct,secs:S.secs,test:testPct,speed:sp.score});if(P.log.length>200)P.log=P.log.slice(-200);
   const gp=k=>{const f=S.first[k];return f&&f.n?Math.round(f.ok/f.n*100):null};
-  if(gp('דקדוק')!=null)P.days[S.n].gram=gp('דקדוק');
+  if(gp('דקדוק')!=null&&P.days[S.n])P.days[S.n].gram=gp('דקדוק');
   const gi=S.items.find(x=>x.gk);if(gi&&gp('חזרה על דקדוק')!=null&&P.days[gi.gk])P.days[gi.gk].gramR=gp('חזרה על דקדוק');
   S.res={pct,stars,testPct};save();
  }
 }
 function done(){
  record();
- const r=S.res,d=DAYS[S.n-1];$('prog').style.width='100%';
- $('main').innerHTML=`<div class="kicker">יום ${S.n}: ${esc(d.he)}</div><h2>${P.name?esc(P.name)+', ':''}סיימת את היום! 🎉</h2>
+ const r=S.res,d=dayOf(S.n);$('prog').style.width='100%';
+ $('main').innerHTML=`<div class="kicker">${S.n===100?'':'יום '+S.n+': '}${esc(d.he)}</div><h2>${P.name?esc(P.name)+', ':''}סיימת את היום! 🎉</h2>
  <div class="stars" aria-label="${r.stars} כוכבים">${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}</div>
  <div class="facts"><div><b>${S.pts}</b>נקודות</div><div><b>${r.pct}%</b>נכון בניסיון ראשון</div><div><b>🔥 ${P.streak.n}</b>ימים ברצף</div><div><b>${Math.max(1,Math.round(S.secs/60))}</b>דקות</div></div>
  ${r.testPct!=null?`<div class="box y"><b>ציון המבחן השבועי: ${r.testPct}%</b></div>`:''}
  <div class="rows box">${Object.entries(S.first).map(([k,s])=>`<div><div class="r"><span>${esc(k)}</span><b>${s.ok}/${s.n}</b></div><div class="b2"><i style="width:${s.ok/s.n*100}%"></i></div></div>`).join('')}</div>
  ${S.miss.length?`<div class="box"><b>על זה נחזור מחר:</b><ul class="miss">${S.miss.map(x=>`<li><bdi>${esc(x)}</bdi></li>`).join('')}</ul></div>`:'<div class="box y">בלי אף טעות. אלוף! 🏆</div>'}
- <p class="miss">${S.n<14?'היום הבא ייפתח מחר. נתראה!':'סיימת את כל פרק א! 👑'}</p>`;
+ <p class="miss">${S.n===100?'כל הכבוד על ההשלמה! מחר: יום 8.':S.n<14?'היום הבא ייפתח מחר. נתראה!':'סיימת את כל פרק א! 👑'}</p>`;
  foot(`<button type="button" data-home>למפה</button>`);
 }
 
@@ -267,6 +286,7 @@ function home(){
  ${P.name?'':`<label for="nm"><b>איך קוראים לך?</b></label><input type="text" id="nm" autocomplete="given-name" placeholder="השם שלך">`}
  <div class="stat"><div><b>🔥 ${P.streak.last===today()||P.streak.last===addDays(today(),-1)?P.streak.n:0}</b>ימים ברצף</div><div><b>⭐ ${P.pts}</b>נקודות</div><div><b>${Object.keys(P.days).length}/14</b>ימים</div></div>
  <h3 class="wk">שבוע 1 · משניות א-ב</h3><div class="map">${DAYS.slice(0,7).map(node).join('')}</div>
+ ${P.days[7]?(()=>{const e=(P.extra||{})[today()];return `<h3 class="wk">השלמה</h3><div class="map"><button type="button" class="node ${e?'did':'now'}" data-day="100"><span class="dot">⭐</span><span class="nt"><b>שיעור השלמה: חזרה על החלקים הקשים</b><small>${e?'★'.repeat(e.stars)+'☆'.repeat(3-e.stars):'רבע שעה'}</small></span></button></div>`})():''}
  <h3 class="wk">שבוע 2 · משניות ג-ד</h3><div class="map">${DAYS.slice(7).map(node).join('')}</div>
  <p class="miss" id="cloud"></p><button type="button" class="alt" data-parent>מסך הורים</button>`;
  showCloud();foot(null);snap();
@@ -287,7 +307,7 @@ function parent(){
  $('main').innerHTML=`<h2>מסך הורים</h2>
  <div class="facts"><div><b>${Object.keys(P.days).length}/14</b>ימים שהושלמו</div><div><b>${Math.round(tot/60)}</b>דקות למידה בסך הכול</div><div><b>${P.streak.n}</b>רצף ימים</div><div><b>${P.best||0}</b>שיא במשחק המהירות</div></div>
  <table class="tbl"><tr><th>יום</th><th>תאריך</th><th>ניסיון ראשון</th><th>דקות</th><th>מבחן</th></tr>
- ${DAYS.map(d=>{const p=P.days[d.n];return p?`<tr><td>${d.n}</td><td>${esc(p.date.slice(5))}</td><td>${p.pct}%</td><td>${Math.round(p.secs/60)}</td><td>${p.test!=null?p.test+'%':''}</td></tr>`:''}).join('')||'<tr><td colspan="5">עוד אין נתונים</td></tr>'}</table>
+ ${DAYS.map(d=>{const p=P.days[d.n];return p?`<tr><td>${d.n}</td><td>${esc(p.date.slice(5))}</td><td>${p.pct}%</td><td>${Math.round(p.secs/60)}</td><td>${p.test!=null?p.test+'%':''}</td></tr>`:''}).join('')+Object.entries(P.extra||{}).map(([dt,e])=>`<tr><td>השלמה</td><td>${esc(dt.slice(5))}</td><td>${e.pct}%</td><td>${Math.round(e.secs/60)}</td><td></td></tr>`).join('')||'<tr><td colspan="5">עוד אין נתונים</td></tr>'}</table>
  ${weak.length?`<div class="box"><b>מילים שקשה לו איתן</b><ul class="miss">${weak.map(([e,s])=>`<li><bdi>${esc(e)}</bdi> (${esc(W[e]?W[e].he:'')}): ${s.ok} נכון, ${s.bad} טעויות</li>`).join('')}</ul></div>`:''}
  <p class="miss" id="cloud"></p>
  <div class="pbtns"><button type="button" data-copy>העתק סיכום</button><pre id="sum" hidden></pre>

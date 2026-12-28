@@ -205,4 +205,24 @@ var GRAMMAR_REVIEW = {
 };
 /* Mishna lines short enough to build word by word (no commas), per day. */
 function lineOrders(d){return (d.lines||[]).filter(l=>!/[,:]/.test(l[0])&&l[0].split(' ').length<=9).map(l=>({k:'order',he:l[1].replace(/[.]$/,''),s:l[0].replace(/[.!?]$/,''),mline:1}))}
-if (typeof module !== 'undefined') module.exports = {DAYS, MISHNA, FOUR, GRAMMAR_REVIEW, lineOrders};
+/* Make-up lesson (no new material): weak words + the three weakest grammar topics of week 1. */
+var SPECIAL = {n:100,special:1,title:'Make-up day',he:'שיעור השלמה',topics:[4,5,6],ex:{
+ 4:[{q:'אחרי must, איך בא הפועל?',o:['כמו שהוא: בלי s ובלי to','עם s בסוף','עם to לפניו'],h:'You must guard. He must pay. בלי שינויים.',first:1},
+  {q:'The owner ___ pay for the damage.',o:['must','musts','must to'],en:1,h:'must אף פעם לא משתנה.'},
+  {q:'Dan must ___ his goat.',o:['guard','guards','guarding'],en:1,h:'אחרי must הפועל כמו שהוא.'},
+  {q:'Which one is right?',o:['She must guard her fire.','She must guards her fire.','She musts guard her fire.'],en:1,h:'must + guard, בלי s בשום מקום.'},
+  {k:'order',he:'הבעלים חייב לשמור על השור.',s:'The owner must guard the ox'},
+  {k:'order',he:'אתה חייב לשלם.',s:'You must pay'}],
+ 5:[{q:'his = ?',o:['שלו','שלה','שלי'],h:'his = של בן. her = של בת.',first:1},
+  {q:'Avi has a dog. It is ___ dog.',o:['his','her','my'],en:1,h:'אבי = הוא. שלו = his.'},
+  {q:'Dina has a cat. It is ___ cat.',o:['her','his','your'],en:1,h:'דינה = היא. שלה = her.'},
+  {q:'I have a book. It is ___ book.',o:['my','your','his'],en:1,h:'I = אני. שלי = my.'},
+  {q:'You have a cow. It is ___ cow.',o:['your','my','her'],en:1,h:'you = אתה. שלך = your.'},
+  {k:'order',he:'זאת העז שלה.',s:'This is her goat'}],
+ 6:[{q:'into = ?',o:['לתוך: נכנס פנימה','על','בתוך: כבר נמצא שם'],h:'into = תנועה פנימה. in = כבר בפנים.',first:1},
+  {q:'The cat is ___ the house.',o:['in','into','on'],en:1,h:'החתול כבר בבית, לא זז.'},
+  {q:'The cat runs ___ the house.',o:['into','in','on'],en:1,h:'הוא רץ פנימה: לתוך.'},
+  {q:'The apple is ___ the table.',o:['on','into','in'],en:1,h:'table = שולחן. התפוח על השולחן.'},
+  {q:'The ox walks ___ the yard.',o:['into','on','is'],en:1,h:'הולך פנימה, לתוך החצר.'},
+  {k:'order',he:'הפרה בחצר.',s:'The cow is in the yard'}]}};
+if (typeof module !== 'undefined') module.exports = {DAYS, MISHNA, FOUR, GRAMMAR_REVIEW, lineOrders, SPECIAL};
