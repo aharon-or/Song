@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel in English</title>
+<meta name="claude:search" content="A daily 15-minute English program for children, telling the story of Hannah and the boy Samuel (I Samuel 1-3) in simple English. A 14-day map with word cards, matching, listening, spelling and typing games, sentence building, grammar practice, a bonus level and a speed round, plus a weekly challenge day with a test. Wrong answers give a hint and come back later. Pomegranate red design with a night scene of the tent at Shiloh, where a star lights up for every finished day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf5f4,#1b1014);--card:light-dark(#fff,#2a1a20);--ink:light-dark(#2b1219,#f8ecee);--soft:light-dark(#74565e,#c9abb3);--line:light-dark(#efdcdd,#47303a);--t:#9b2242;--tt:light-dark(#9b2242,#ff9db1);--f:#0f7c86;--sun:#ffc64a;--ok:light-dark(#157a4a,#5fd39a);--okb:light-dark(#e2f5ea,#16352a);--no:light-dark(#c4291c,#ff8a7d);--nob:light-dark(#fce6e3,#3a1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.en,[lang=en]{font-family:Fredoka,"Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+h1,h2{font-family:Fredoka,Heebo,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,10vw,50px)}h2{font-size:clamp(26px,7vw,34px)}
+.app{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:3;background:var(--t);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.bar[hidden]{display:none}
+.bar .p{flex:1;height:10px;background:#ffffff38;border-radius:5px;overflow:hidden}
+.bar .p i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.bar b{color:var(--sun);white-space:nowrap}
+.bar button{width:auto;min-height:40px;padding:4px 12px;background:transparent;border:2px solid #ffffff70;font-size:15px}
+main{flex:1;padding:20px 16px 130px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.foot>div{max-width:608px;margin:0 auto}
+.foot[hidden]{display:none}
+button{font-family:inherit;font-size:18px;font-weight:700;min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--t);background:var(--t);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{background:var(--t);color:#fff;margin:-20px -16px 18px;padding:26px 0 0}
+.hero h1,.hero p{padding-inline:16px}
+.hero p{margin:0;font-size:18px}
+.hero svg{width:100%;height:auto;display:block;margin-top:14px}
+.kicker{color:var(--tt);font-weight:800;font-size:15px;margin-bottom:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.box.y{background:light-dark(#fff3cf,#33290f);border-color:light-dark(#f5dd8f,#5a4815)}
+.mish{font-family:"Frank Ruhl Libre",Heebo,serif;background:var(--card);border-right:6px solid var(--f);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:21px;line-height:1.9;font-weight:700}
+.line{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.line .txt{flex:1;font-size:19px}
+.line .he{display:block;font-family:Heebo,sans-serif;direction:rtl;font-size:15px;color:var(--soft)}
+.say{flex:none;width:46px;min-height:46px;padding:0;border-radius:50%;background:var(--f);border-color:var(--f);font-size:20px}
+input[type=text]{font-family:inherit;font-size:18px;width:100%;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.lessons{display:grid;gap:12px;margin-top:16px}
+.lesson{justify-content:flex-start;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:14px;gap:14px;font-weight:400}
+.lesson .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--f);color:#fff;display:grid;place-items:center;font:700 22px Fredoka,sans-serif}
+.lesson b{display:block;font-size:19px}
+.lesson small{display:block;color:var(--soft);font-size:15px}
+.lesson .sc{margin-inline-start:auto;flex:none;font:700 18px Fredoka,sans-serif;color:var(--ok)}
+.q{font-size:21px;font-weight:700;margin:4px 0 14px}
+.opt{display:block;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);margin-bottom:10px;font-weight:400;font-size:19px}
+.opt.en{text-align:left}
+.opt:disabled{opacity:1}
+.q.ltr{direction:ltr;text-align:left;font-family:Fredoka,sans-serif}
+.opt.right{border-color:var(--ok);background:var(--okb)}
+.opt.wrong{border-color:var(--no);background:var(--nob)}
+.fb{font-weight:700;min-height:1.6em;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.ex{margin-top:6px;color:var(--soft);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flip{background:var(--card);color:var(--ink);border:2px solid var(--line);min-height:116px;padding:10px;font-weight:400;flex-direction:column;gap:2px}
+.flip .e{font-size:30px;line-height:1}
+.flip strong{font:700 22px Fredoka,sans-serif}
+.flip .h{font-weight:800;font-size:20px}
+.flip.on{background:var(--sun);border-color:var(--sun);color:#16211f}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.four div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.four .e{font-size:36px;line-height:1.1}
+.four b{display:block;font:700 20px Fredoka,sans-serif}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:12px;font-size:18px}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.tbl th{background:var(--t);color:#fff;font-weight:700}
+.tbl td:first-child{text-align:left}
+.y1{color:var(--ok);font-weight:800}.n1{color:var(--no);font-weight:800}
+.ans{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;direction:ltr;align-content:flex-start}
+.ans.right{border-style:solid;border-color:var(--ok);background:var(--okb)}
+.ans.wrong{border-style:solid;border-color:var(--no);background:var(--nob)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-bottom:12px}
+.chip{width:auto;min-height:46px;padding:6px 14px;background:var(--card);color:var(--ink);border:2px solid var(--t);font:500 19px Fredoka,sans-serif}
+.chip.used{visibility:hidden}
+.big{font:700 clamp(68px,20vw,100px)/1 Fredoka,sans-serif;margin:8px 0;color:var(--tt)}
+.stars{font-size:40px;letter-spacing:4px;color:var(--sun)}
+.rows>div{padding:8px 0;border-bottom:1px solid var(--line)}
+.rows .r{display:flex;justify-content:space-between;gap:10px}
+.rows .b2{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:4px}
+.rows .b2 i{display:block;height:100%;background:var(--f)}
+.miss{font-size:16px;color:var(--soft)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.alt{background:var(--card);color:var(--tt)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.bar .sec{font-size:14px;font-weight:700;white-space:nowrap}
+.he-sub{font-size:20px;font-weight:700;margin-top:-6px}
+.plan{padding-inline-start:22px;margin:0 0 14px}.plan li{margin-bottom:4px}
+.bigw{font-size:30px;font-weight:800;display:inline-block;margin:6px 0}
+.line.heard{border-color:var(--ok)}
+.mish.small{font-size:17px;line-height:1.8}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.tile{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;min-height:54px;font-size:18px}
+.tile.sel{border-color:var(--f);background:light-dark(#e3f4f5,#12343a)}
+.tile.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);opacity:.6}
+.shake{animation:sh .4s;border-color:var(--no)!important;background:var(--nob)!important}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.chip.good{border-color:var(--ok);background:var(--okb)}
+.glow{box-shadow:0 0 0 4px var(--sun);border-color:var(--sun)}
+.ans.col,.pool.col{flex-direction:column;align-items:stretch}
+.ans.col .chip,.pool.col .chip{width:100%;text-align:left;justify-content:flex-start;font-size:17px}
+.spell{display:flex;gap:6px;justify-content:center;margin:14px 0;direction:ltr;flex-wrap:wrap}
+.spell span{width:40px;height:50px;border-bottom:4px solid var(--t);display:grid;place-items:center;font-size:28px;font-weight:700}
+.spell span.on{color:var(--tt)}
+.chip.letter{min-width:50px;font-size:24px;text-transform:lowercase}
+.bigsay{min-height:72px;font-size:24px;background:var(--f);border-color:var(--f);margin-bottom:12px}
+.speedtop{display:flex;justify-content:space-between;font-size:24px;font-weight:800;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid2 .opt{text-align:center;min-height:64px;margin:0}
+.q.center{text-align:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.facts div,.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.facts b,.stat b{display:block;font:700 26px Fredoka,Heebo,sans-serif;color:var(--tt)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat b{font-size:21px}
+.wk{margin:18px 0 8px;font-size:17px;color:var(--soft)}
+.map{display:grid;gap:8px}
+.node{justify-content:flex-start;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:400;gap:12px;padding:8px 12px}
+.node:nth-child(even){margin-inline-start:28px;width:auto}
+.node .dot{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:var(--line);color:var(--soft)}
+.node.did .dot{background:var(--t);color:#fff}
+.node.now{border-color:var(--f)}.node.now .dot{background:var(--f);color:#fff}
+.node.lock{opacity:.55}
+.node .nt b{display:block;font-size:16px}.node .nt small{color:light-dark(#a86c00,#ffc64a);font-size:15px;letter-spacing:1px}
+.node.lock .nt small,.node.now .nt small{color:var(--soft);letter-spacing:0}
+.pbtns{display:grid;gap:10px;margin-top:12px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;user-select:all}
+.tbl td,.tbl th{font-size:15px}
+.g{border-bottom:2px dotted var(--f);cursor:pointer}
+.tip{position:fixed;inset-inline:16px;bottom:96px;z-index:5;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;text-align:center;font-size:19px}
+.tip[hidden],.line .he[hidden]{display:none}
+#ty{font-size:24px;text-align:left;margin-bottom:8px}
+bdi.en{display:inline-block}
+@keyframes tw{50%{opacity:.55}}.lit{animation:tw 3s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar" id="bar" hidden><button id="home" type="button" aria-label="חזרה למפה">⌂</button><span class="sec" id="sec"></span><div class="p"><i id="prog"></i></div><b id="pts">0</b></div>
+  <main id="main"><p>טוען...</p></main>
+  <div class="tip" id="tip" role="status" hidden></div>
+  <div class="foot" id="foot" hidden><div id="footin"></div></div>
+</div>
+<script>
+/* The tent at Shiloh at night. done = finished day numbers: each one lights its star. */
+const STARS=[[40,58],[84,28],[122,76],[166,40],[204,84],[236,26],[272,62],[312,34],[340,88],[374,52],[408,22],[430,84],[466,48],[496,92]];
+const star=(x,y,r)=>'M'+Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;return (x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('L')+'Z';
+const ART=done=>`<svg viewBox="0 0 520 290" role="img" aria-label="המשכן בשילה בלילה, ${done.length} כוכבים דולקים מתוך 14">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b4a"/><stop offset=".62" stop-color="#2f7d86"/><stop offset="1" stop-color="#f3a26d"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffe19a" stop-opacity=".95"/><stop offset="1" stop-color="#ffc64a" stop-opacity="0"/></radialGradient></defs>
+<rect width="520" height="290" fill="url(#sk)"/>
+${STARS.map(([x,y],i)=>done.includes(i+1)?`<path class="lit" style="animation-delay:-${i*.37}s" d="${star(x,y,13)}" fill="#ffd668"/>`:`<path d="${star(x,y,8)}" fill="none" stroke="#a9d3d6" stroke-width="1.5" opacity=".75"/>`).join('')}
+<path d="M0 196 Q70 150 150 186 T310 172 T520 180 V290H0Z" fill="#b5654f"/><path d="M0 216 Q120 184 250 212 T520 204 V290H0Z" fill="#8a4040"/><path d="M0 246 Q160 226 300 244 T520 238 V290H0Z" fill="#5e2a35"/>
+<path d="M150 246 L170 158 H350 L370 246Z" fill="#9b2242"/><path d="M150 246 L170 158 H196 L184 246Z" fill="#c23a5b"/><path d="M336 246 L326 158 H350 L370 246Z" fill="#741531"/>
+<path d="M158 160 Q260 112 362 160 L352 172 Q260 134 168 172Z" fill="#e9c9a6"/><path d="M168 172 Q260 134 352 172 L350 178 Q260 144 170 178Z" fill="#b98d68"/>
+<g fill="#ffc64a">${[178,202,318,342].map(x=>`<rect x="${x-3}" y="172" width="6" height="74" rx="3"/>`).join('')}</g>
+<path d="M214 246 V186 Q260 160 306 186 V246Z" fill="#3a0f1d"/><path d="M214 246 V186 Q222 180 232 176 Q238 214 222 246Z" fill="#d9587a"/><path d="M306 246 V186 Q298 180 288 176 Q282 214 298 246Z" fill="#b83758"/>
+<circle cx="260" cy="206" r="44" fill="url(#gl)"/><g stroke="#ffc64a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M260 240 V204 M246 204 Q246 220 260 220 Q274 220 274 204 M236 204 Q236 230 260 230 Q284 230 284 204 M250 241 H270"/></g>
+<g fill="#fff3c4">${[236,246,260,274,284].map(x=>`<path d="M${x} 192 q5 7 0 11 q-5 -4 0 -11"/>`).join('')}</g>
+<g transform="translate(404 192)"><path d="M4 62 Q2 26 16 24 Q30 26 28 62Z" fill="#f4e6d2"/><path d="M4 62 Q0 24 16 22 Q32 24 28 62 L21 62 Q22 36 16 30 Q10 36 11 62Z" fill="#0f7c86"/><circle cx="16" cy="13" r="10" fill="#e2a878"/><path d="M6 14 Q4 1 16 1 Q28 1 26 14 Q22 6 14 7 Q8 8 6 14Z" fill="#3b2017"/><path d="M8 38 L-10 32" stroke="#e2a878" stroke-width="5" stroke-linecap="round"/><path d="M-16 34 h12 l-3 6 h-6Z" fill="#ffc64a"/><path d="M-10 24 q5 6 0 10 q-5 -4 0 -10" fill="#fff3c4"/></g>
+<g transform="translate(74 214)"><path d="M10 40 V14" stroke="#4a2a20" stroke-width="7"/><circle cx="10" cy="4" r="22" fill="#2f6b4f"/><circle cx="-6" cy="12" r="12" fill="#3f8260"/><g fill="#e0425f"><circle cx="2" cy="0" r="5"/><circle cx="18" cy="8" r="5"/><circle cx="12" cy="-10" r="4"/></g></g>
+</svg>`;</script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
